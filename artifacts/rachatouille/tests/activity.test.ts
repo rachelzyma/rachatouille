@@ -61,3 +61,18 @@ test('feedback is saved, merged on edit, and kept when status changes', () => {
   assert.equal(f.note, 'accent rapide');
   assert.ok(f.submittedAt);
 });
+
+test('feedback is saved on each tap (no send step) and a chip can be un-selected', () => {
+  const { planId } = getSnapshot().state.plans[0];
+  const key = progressKey(planId, 'day-3-core');
+  actions.setFeedback(planId, 'day-3-core', { enjoyment: 'aime' });
+  assert.equal(getSnapshot().state.progress[key].feedback?.enjoyment, 'aime');
+  actions.setFeedback(planId, 'day-3-core', { difficulty: 'trop_difficile' });
+  actions.setFeedback(planId, 'day-3-core', { note: 'débit rapide' });
+  let f = getSnapshot().state.progress[key].feedback!;
+  assert.deepEqual([f.enjoyment, f.difficulty, f.note], ['aime', 'trop_difficile', 'débit rapide']);
+  actions.setFeedback(planId, 'day-3-core', { enjoyment: undefined });
+  f = getSnapshot().state.progress[key].feedback!;
+  assert.equal(f.enjoyment, undefined);
+  assert.equal(f.difficulty, 'trop_difficile', 'other answers kept');
+});

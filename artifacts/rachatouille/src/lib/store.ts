@@ -29,6 +29,8 @@ interface Snapshot {
   persisted?: boolean | null;
   /** ISO time of the last successful write to IndexedDB. */
   savedAt?: string;
+  /** true when saved data could not be read: nothing is written until a successful reload. */
+  readOnly?: boolean;
 }
 
 let snapshot: Snapshot = { status: 'loading', state: createInitialState() };
@@ -48,6 +50,9 @@ function subscribe(l: () => void) {
 // page is hidden or closed — iOS Safari can kill a backgrounded PWA without warning.
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let dirty = false;
+// false until the saved data has been read successfully. If loading fails we run on starter
+// content in memory, and must never write it over the real (unreadable) data.
+let canSave = false;
 
 /** Write the current state to IndexedDB now. Resolves when the write is committed. */
 export async function flushSave(): Promise<void> {
@@ -55,7 +60,7 @@ export async function flushSave(): Promise<void> {
     clearTimeout(saveTimer);
     saveTimer = null;
   }
-  if (!dirty) return;
+  if (!dirty || !canSave) return;
   dirty = false;
   try {
     await idbSet(STATE_KEY, snapshot.state);
@@ -102,16 +107,18 @@ async function requestPersistence(): Promise<boolean | null> {
 
 let loadStarted = false;
 let loadPromise: Promise<void> = Promise.resolve();
-export function loadStore(): Promise<void> {
+export function loadStore(read: () => Promise<unknown> = () => idbGet<AppState>(STATE_KEY)): Promise<void> {
   if (loadStarted) return loadPromise;
   loadStarted = true;
   installLifecycleFlush();
-  loadPromise = idbGet<AppState>(STATE_KEY)
+  loadPromise = read()
     .then((saved) => {
       if (saved) {
         // Older saves may miss newer collections (e.g. reviews): fill them in, keep everything else.
         snapshot = { ...snapshot, status: 'ready', state: normalizeState(saved as unknown as Record<string, unknown>) };
+        canSave = true;
       } else {
+        canSave = true;
         snapshot = { ...snapshot, status: 'ready' };
         persist();
       }
@@ -123,8 +130,10 @@ export function loadStore(): Promise<void> {
       emit();
     })
     .catch((e: unknown) => {
-      // Keep working in memory so the app is still usable; surface the error.
-      snapshot = { ...snapshot, status: 'error', error: String(e) };
+      // Keep working in memory so the app is still usable, but never save: the starter content
+      // would overwrite the real data. The banner offers a reload.
+      canSave = false;
+      snapshot = { ...snapshot, status: 'error', readOnly: true, error: String(e) };
       emit();
     });
   return loadPromise;
@@ -134,6 +143,7 @@ export function _resetStoreForTests() {
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = null;
   dirty = false;
+  canSave = false;
   loadStarted = false;
   snapshot = { status: 'loading', state: createInitialState() };
 }
@@ -292,8 +302,12 @@ export const actions = {
     update((s) => ({ ...s, activePlanId: planId }));
   },
   /** Import a validated plan (see parseImportFile). Same planId replaces, never duplicates. */
-  importPlan(plan: Plan) {
-    update((s) => applyPlanImport(s, plan));
+  importPlan(plan: Plan, startDate?: string) {
+    update((s) => applyPlanImport(s, plan, startDate));
+  },
+  /** Remember when the last full backup was exported (for the backup reminder). */
+  recordBackup() {
+    update((s) => ({ ...s, settings: { ...s.settings, lastBackupAt: new Date().toISOString() } }));
   },
   /** Replace all data with a validated backup (see parseImportFile). */
   restoreBackup(state: AppState) {

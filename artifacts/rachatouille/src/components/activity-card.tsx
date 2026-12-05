@@ -45,9 +45,12 @@ export default function ActivityCard({
   const minutes = p?.minutesSpent ?? (done ? a.estimatedMinutes : 0);
   const [open, setOpen] = useState(false);
   const [fbOpen, setFbOpen] = useState(false);
-  const [enjoy, setEnjoy] = useState<Enjoyment | undefined>(p?.feedback?.enjoyment);
-  const [diff, setDiff] = useState<Difficulty | undefined>(p?.feedback?.difficulty);
-  const [note, setNote] = useState(p?.feedback?.note ?? '');
+  // Feedback is saved on every tap/keystroke (no "send" step), so leaving the card never loses it.
+  const enjoy = p?.feedback?.enjoyment;
+  const diff = p?.feedback?.difficulty;
+  const note = p?.feedback?.note ?? '';
+  const hasFeedback = !!(enjoy || diff || note.trim());
+  const saveFb = (patch: { enjoyment?: Enjoyment; difficulty?: Difficulty; note?: string }) => actions.setFeedback(planId, a.activityId, patch);
   const [burst, setBurst] = useState(0);
   const id = a.activityId;
 
@@ -56,6 +59,7 @@ export default function ActivityCard({
     else {
       actions.setActivityStatus(planId, id, 'done', a.estimatedMinutes);
       setBurst((b) => b + 1);
+      setFbOpen(true); // ask how it went right away — it's what the next plan is built on
       navigator.vibrate?.(12);
     }
   };
@@ -63,9 +67,8 @@ export default function ActivityCard({
     actions.setActivityStatus(planId, id, skipped ? 'not_started' : 'skipped');
     if (!skipped) toast({ title: 'Passé, sans regret', description: 'Rien ne s’accumule : on avance.' });
   };
-  const send = () => {
-    actions.setFeedback(planId, id, { enjoyment: enjoy, difficulty: diff, note: note.trim() || undefined });
-    toast({ title: 'Merci !', description: 'Ton ressenti est bien noté dans le carnet.' });
+  const closeFb = () => {
+    if (hasFeedback) toast({ title: 'Merci !', description: 'Ton ressenti est bien noté dans le carnet.' });
     setFbOpen(false);
   };
 
@@ -205,7 +208,7 @@ export default function ActivityCard({
 
         <div className="mt-3 flex items-center justify-between gap-2">
           <button data-testid={`button-feedback-${id}`} onClick={() => setFbOpen((o) => !o)} className="inline-flex min-h-10 items-center gap-1 font-display text-[15px] text-accent">
-            {p?.feedback?.submittedAt ? 'Modifier mon ressenti' : 'Mon ressenti'} <ChevronDown size={16} className={cn('transition-transform', fbOpen && 'rotate-180')} />
+            {hasFeedback ? 'Modifier mon ressenti' : 'Mon ressenti'} <ChevronDown size={16} className={cn('transition-transform', fbOpen && 'rotate-180')} />
           </button>
           {!done && (
             <button data-testid={`button-skip-${id}`} onClick={skip} className="inline-flex min-h-10 items-center px-2 text-[14px] italic text-muted-foreground underline decoration-dotted underline-offset-4">
@@ -219,29 +222,30 @@ export default function ActivityCard({
               <div className="space-y-3 pt-2">
                 <div className="flex flex-wrap gap-2">
                   {ENJOY.map((o) => (
-                    <Chip key={o.v} color="tomato" active={enjoy === o.v} onClick={() => setEnjoy(enjoy === o.v ? undefined : o.v)} testId={`chip-enjoy-${o.v}-${id}`}>{o.l}</Chip>
+                    <Chip key={o.v} color="tomato" active={enjoy === o.v} onClick={() => saveFb({ enjoyment: enjoy === o.v ? undefined : o.v })} testId={`chip-enjoy-${o.v}-${id}`}>{o.l}</Chip>
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {DIFF.map((o) => (
-                    <Chip key={o.v} color="butter" active={diff === o.v} onClick={() => setDiff(diff === o.v ? undefined : o.v)} testId={`chip-diff-${o.v}-${id}`}>{o.l}</Chip>
+                    <Chip key={o.v} color="butter" active={diff === o.v} onClick={() => saveFb({ difficulty: diff === o.v ? undefined : o.v })} testId={`chip-diff-${o.v}-${id}`}>{o.l}</Chip>
                   ))}
                 </div>
                 <textarea
                   data-testid={`input-note-${id}`}
                   value={note}
-                  onChange={(e) => setNote(e.target.value)}
+                  onChange={(e) => saveFb({ note: e.target.value })}
                   rows={2}
                   placeholder="Un petit mot pour toi-même…"
                   className={inputCls}
                 />
-                <Btn tone="tomato" onClick={send} data-testid={`button-send-${id}`} className="w-full">Envoyer</Btn>
+                <p className="text-[13px] italic text-muted-foreground">Enregistré à chaque touche.</p>
+                <Btn tone="tomato" onClick={closeFb} data-testid={`button-send-${id}`} className="w-full">C’est noté</Btn>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-        {p?.feedback?.submittedAt && !fbOpen && (
-          <p className="mt-1 text-[13px] italic text-muted-foreground">Ressenti envoyé — merci.</p>
+        {hasFeedback && !fbOpen && (
+          <p className="mt-1 text-[13px] italic text-muted-foreground">Ressenti noté — merci.</p>
         )}
       </div>
     </motion.article>

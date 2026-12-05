@@ -1,6 +1,9 @@
 // Rachatouille service worker: offline app shell.
 // Navigations: network first, cached shell as fallback. Static assets: cache first.
-const CACHE = 'rachatouille-v1';
+// Only real same-origin pages are cached (res.ok && type 'basic'): behind Cloudflare Access an
+// expired login returns a redirect/login page, which must never become the offline copy.
+const CACHE = 'rachatouille-v2';
+const cacheable = (res) => res && res.ok && res.type === 'basic';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -25,8 +28,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./', copy));
+          if (cacheable(res)) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./', copy));
+          }
           return res;
         })
         .catch(() => caches.match('./')),
@@ -39,7 +44,7 @@ self.addEventListener('fetch', (event) => {
       (hit) =>
         hit ||
         fetch(req).then((res) => {
-          if (res.ok) {
+          if (cacheable(res)) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
           }

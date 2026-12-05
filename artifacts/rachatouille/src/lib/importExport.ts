@@ -1,6 +1,7 @@
 import { progressKey } from './daily';
-import { toDateKey } from './dates';
+import { nextMonday, toDateKey } from './dates';
 import { anchorPlan } from './seed';
+import { normalizeAssessment, upsertAssessment } from './assessments';
 import { BACKUP_KIND, SCHEMA_VERSION, type AppState, type BonusResource, type Plan } from './types';
 
 // ---------- Validation ----------
@@ -13,6 +14,11 @@ export interface PlanPreview {
   activityCount: number;
   dateRangeLabel: string;
   replacesExisting: boolean; // a plan with the same planId already exists
+  /** true when the plan has no start date: the app asks which day it starts. */
+  needsStartDate: boolean;
+  /** Suggested start (existing plan's start when replacing, otherwise next Monday). */
+  suggestedStart: string;
+  hasSnapshot: boolean; // a usable learnerSnapshot will be saved to the assessments
   bonusCount: number; // new bonusResources that will join La Carte des Desserts
 }
 
@@ -89,7 +95,7 @@ function validateBackup(raw: Record<string, unknown>): string[] {
   if (!isStr(raw.schemaVersion)) errors.push('Champ « schemaVersion » manquant dans la sauvegarde.');
   if (!Array.isArray(data.plans)) errors.push('La sauvegarde ne contient pas de plans.');
   else data.plans.forEach((p, i) => validatePlan(p).forEach((e) => errors.push(`Plan ${i + 1} — ${e}`)));
-  for (const key of ['vocab', 'interests', 'notes', 'bonus'] as const) {
+  for (const key of ['vocab', 'interests', 'notes', 'bonus', 'assessments'] as const) {
     if (data[key] !== undefined && !Array.isArray(data[key])) errors.push(`« ${key} » doit être une liste.`);
   }
   for (const key of ['progress', 'studyDays', 'reviews'] as const) {
@@ -134,6 +140,7 @@ export function parseImportFile(text: string, current: AppState): ImportParseRes
   const plan = raw as Plan;
   const activityCount = plan.days.reduce((n, d) => n + d.activities.length, 0);
   const start = plan.dateRange?.startDate;
+  const existing = current.plans.find((p) => p.planId === plan.planId);
   return {
     ok: true,
     preview: {
@@ -144,8 +151,11 @@ export function parseImportFile(text: string, current: AppState): ImportParseRes
       activityCount,
       dateRangeLabel: start
         ? `${start}${plan.dateRange?.endDate ? ` → ${plan.dateRange.endDate}` : ''}`
-        : 'Jours relatifs — commence aujourd’hui',
-      replacesExisting: current.plans.some((p) => p.planId === plan.planId),
+        : 'Sans dates — choisis le premier jour',
+      replacesExisting: !!existing,
+      needsStartDate: !start,
+      suggestedStart: existing?.dateRange?.startDate ?? nextMonday(toDateKey()),
+      hasSnapshot: !!normalizeAssessment(plan.learnerSnapshot, { id: 'x', date: toDateKey() }),
       bonusCount: mergePlanBonus(current.bonus, plan).length - current.bonus.length,
     },
   };
@@ -155,9 +165,10 @@ export function parseImportFile(text: string, current: AppState): ImportParseRes
  * Apply a plan import. Same planId → the plan is replaced (no duplicate activities);
  * progress for activities whose IDs still exist is kept. The imported plan becomes active.
  */
-export function applyPlanImport(state: AppState, plan: Plan): AppState {
+export function applyPlanImport(state: AppState, plan: Plan, startDate?: string): AppState {
   const existing = state.plans.find((p) => p.planId === plan.planId);
-  const startKey = existing?.dateRange?.startDate ?? toDateKey();
+  // Plans with their own startDate keep it (anchorPlan ignores startKey); others use the chosen day.
+  const startKey = startDate ?? existing?.dateRange?.startDate ?? toDateKey();
   const anchored = anchorPlan(structuredClone(plan), startKey);
   const plans = existing
     ? state.plans.map((p) => (p.planId === plan.planId ? anchored : p))
@@ -170,7 +181,10 @@ export function applyPlanImport(state: AppState, plan: Plan): AppState {
       ([k]) => !k.startsWith(`${anchored.planId}::`) || validKeys.has(k),
     ),
   );
-  return { ...state, plans, progress, bonus: mergePlanBonus(state.bonus, plan), activePlanId: anchored.planId };
+  // learnerSnapshot → assessment history (one per plan: re-importing replaces it).
+  const snap = normalizeAssessment(plan.learnerSnapshot, { id: `${anchored.planId}-snapshot`, date: toDateKey(), planId: anchored.planId });
+  const assessments = snap ? upsertAssessment(state.assessments ?? [], { ...snap, id: `${anchored.planId}-snapshot` }) : (state.assessments ?? []);
+  return { ...state, plans, progress, assessments, bonus: mergePlanBonus(state.bonus, plan), activePlanId: anchored.planId };
 }
 
 /**
@@ -218,6 +232,7 @@ export function normalizeState(data: Record<string, unknown>): AppState {
     notes: (data.notes as AppState['notes']) ?? [],
     bonus: (data.bonus as AppState['bonus']) ?? [],
     reviews: isObj(data.reviews) ? (data.reviews as AppState['reviews']) : {},
+    assessments: Array.isArray(data.assessments) ? (data.assessments as AppState['assessments']) : [],
     settings: isObj(data.settings)
       ? (data.settings as unknown as AppState['settings'])
       : { createdAt: new Date().toISOString() },
@@ -237,6 +252,7 @@ export interface BackupCounts {
   bonus: number;
   studyDays: number;
   reviews: number;
+  assessments: number;
 }
 
 export function countRecords(state: AppState): BackupCounts {
@@ -251,6 +267,7 @@ export function countRecords(state: AppState): BackupCounts {
     bonus: state.bonus.length,
     studyDays: Object.keys(state.studyDays).length,
     reviews: Object.keys(state.reviews ?? {}).length,
+    assessments: (state.assessments ?? []).length,
   };
 }
 

@@ -49,3 +49,9 @@ export function formatLongFr(key: string): string {
 export function formatShortFr(key: string): string {
   return frShort.format(fromDateKey(key));
 }
+
+/** Monday after `today` (tomorrow if today is Sunday — the check-in day). */
+export function nextMonday(today: string): string {
+  const dow = fromDateKey(today).getDay(); // 0 = Sunday
+  return addDays(today, dow === 1 ? 7 : (8 - dow) % 7 || 7);
+}

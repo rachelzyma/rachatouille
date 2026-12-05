@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, FileUp, NotebookPen, Pencil, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react';
 import { useAppState, actions } from '@/lib/store';
 import { activePlan } from '@/lib/daily';
-import { toDateKey } from '@/lib/dates';
+import { diffDays, formatLongFr, toDateKey } from '@/lib/dates';
 import {
   buildMarkdownSummary,
   countRecords,
@@ -233,6 +233,15 @@ function Notes() {
   );
 }
 
+/** "Dernière sauvegarde aujourd’hui / hier / il y a 12 jours". */
+function backupAgeLabel(iso?: string): string {
+  if (!iso) return 'Jamais sauvegardé — pense à le faire';
+  const n = diffDays(toDateKey(), toDateKey(new Date(iso)));
+  if (n <= 0) return 'Dernière sauvegarde aujourd’hui';
+  if (n === 1) return 'Dernière sauvegarde hier';
+  return `Dernière sauvegarde il y a ${n} jours`;
+}
+
 function BilanForm({ planId, onDone }: { planId: string; onDone: () => void }) {
   const { state } = useAppState();
   const review = state.reviews?.[planId];
@@ -275,6 +284,13 @@ function Donnees() {
   const [mdOpen, setMdOpen] = useState(false);
   const [bilanOpen, setBilanOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const [startDate, setStartDate] = useState('');
+  const backupNow = () => {
+    exportBackupFile(state);
+    actions.recordBackup();
+  };
+  const backupAge = backupAgeLabel(state.settings.lastBackupAt);
+  const backupStale = !state.settings.lastBackupAt || diffDays(toDateKey(), toDateKey(new Date(state.settings.lastBackupAt))) >= 7;
   const review = plan ? state.reviews?.[plan.planId] : undefined;
   const reviewCount = REVIEW_QUESTIONS.filter((q) => review?.answers?.[q.id]?.trim()).length;
   const counts = countRecords(state);
@@ -283,12 +299,14 @@ function Donnees() {
   const onFile = async (file?: File) => {
     if (!file) return;
     const text = await file.text();
-    setResult(parseImportFile(text, state));
+    const parsed = parseImportFile(text, state);
+    if (parsed.ok && parsed.preview.kind === 'plan') setStartDate(parsed.preview.suggestedStart);
+    setResult(parsed);
     if (fileRef.current) fileRef.current.value = '';
   };
   const confirmImport = () => {
     if (!result || !result.ok) return;
-    if (result.preview.kind === 'plan') actions.importPlan(result.preview.plan);
+    if (result.preview.kind === 'plan') actions.importPlan(result.preview.plan, result.preview.needsStartDate && startDate ? startDate : undefined);
     else actions.restoreBackup(result.preview.state);
     toast({ title: 'C’est servi !', description: result.preview.kind === 'plan' ? 'Le plan est importé et actif.' : 'Sauvegarde restaurée.' });
     setResult(null);
@@ -323,7 +341,7 @@ function Donnees() {
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
       {row(<FileUp size={20} />, 'Importer un plan JSON', 'Nouveau plan de la semaine, ou une sauvegarde', () => fileRef.current?.click(), 'button-import')}
-      {row(<Download size={20} />, 'Exporter mes données JSON', 'Sauvegarde complète du carnet', () => exportBackupFile(state), 'button-export-backup')}
+      {row(<Download size={20} />, 'Exporter mes données JSON', backupAge, backupNow, 'button-export-backup')}
       {row(<Download size={20} />, 'Exporter le plan JSON', plan ? plan.title : 'Aucun plan actif', () => plan && exportPlanFile(plan), 'button-export-plan', !plan)}
       <div className="pt-2"><Eyebrow>Le dimanche soir</Eyebrow></div>
       {row(<NotebookPen size={20} />, 'Mon bilan de la semaine', plan ? (reviewCount ? `${reviewCount}/${REVIEW_QUESTIONS.length} réponses · à compléter quand tu veux` : 'Quelques questions pour préparer la suite') : 'Aucun plan actif', () => setBilanOpen(true), 'button-open-bilan', !plan)}
@@ -361,14 +379,22 @@ function Donnees() {
             <div className="rounded-3xl bg-[hsl(160_46%_89%)] p-4">
               <div className="font-display text-[19px] text-primary">{result.preview.title}</div>
               <p className="mt-1 text-[15px]">{result.preview.dayCount} jours · {result.preview.activityCount} activités{result.preview.bonusCount ? ` · ${result.preview.bonusCount} nouveaux desserts` : ''}</p>
-              <p className="text-[14px] italic text-muted-foreground">{result.preview.dateRangeLabel}</p>
+              {!result.preview.needsStartDate && <p className="text-[14px] italic text-muted-foreground">{result.preview.dateRangeLabel}</p>}
+              {result.preview.hasSnapshot && <p className="mt-1 text-[14px]">+ le point de ChatGPT sur ton oral (tes priorités du moment)</p>}
             </div>
+            {result.preview.needsStartDate && (
+              <label className="mt-3 block">
+                <span className="font-display text-[15px] text-primary">Ce plan n’a pas de dates. Premier jour :</span>
+                <input type="date" data-testid="input-import-start" className={cn(inputCls, 'mt-1.5')} value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+                {startDate && <span className="mt-1 block text-[13px] italic text-muted-foreground">Du {formatLongFr(startDate)}, sur {result.preview.dayCount} jours.</span>}
+              </label>
+            )}
             <p className="mt-3 text-[15px] leading-relaxed">
               {result.preview.replacesExisting
                 ? 'Ce plan existe déjà : il remplacera cette semaine, sans créer de doublons. Ta progression est conservée pour les activités qui existent toujours.'
                 : 'Un nouveau plan sera ajouté et deviendra ton plan actif.'}
             </p>
-            <Btn tone="tomato" className="mt-4 w-full" onClick={confirmImport} data-testid="button-import-confirm">{result.preview.replacesExisting ? 'Remplacer la semaine' : 'Importer'}</Btn>
+            <Btn tone="tomato" className="mt-4 w-full" onClick={confirmImport} disabled={result.preview.needsStartDate && !startDate} data-testid="button-import-confirm">{result.preview.replacesExisting ? 'Remplacer la semaine' : 'Importer'}</Btn>
           </div>
         )}
         {result?.ok && result.preview.kind === 'backup' && (
@@ -377,12 +403,12 @@ function Donnees() {
               <div className="font-display text-[19px] text-primary">Sauvegarde complète</div>
               {result.preview.exportedAt && <p className="text-[14px] italic text-muted-foreground">du {new Date(result.preview.exportedAt).toLocaleString('fr-FR')}</p>}
               <p className="mt-1 text-[15px]">
-                {result.preview.counts.plans} plans · {result.preview.counts.activities} activités · {result.preview.counts.vocab} mots · {result.preview.counts.notes} notes · {result.preview.counts.bonus} desserts · {result.preview.counts.studyDays} jours d’étude{result.preview.counts.reviews ? ` · ${result.preview.counts.reviews} bilan${result.preview.counts.reviews > 1 ? 's' : ''}` : ''}
+                {result.preview.counts.plans} plans · {result.preview.counts.activities} activités · {result.preview.counts.vocab} mots · {result.preview.counts.notes} notes · {result.preview.counts.bonus} desserts · {result.preview.counts.studyDays} jours d’étude{result.preview.counts.reviews ? ` · ${result.preview.counts.reviews} bilan${result.preview.counts.reviews > 1 ? 's' : ''}` : ''}{result.preview.counts.assessments ? ` · ${result.preview.counts.assessments} point${result.preview.counts.assessments > 1 ? 's' : ''} sur l’oral` : ''}
               </p>
             </div>
             <p className="mt-3 text-[15px] leading-relaxed">Restaurer remplace <strong>tout</strong> le carnet actuel par cette sauvegarde. Exporte d’abord si tu veux garder l’état présent.</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <Btn tone="paper" onClick={() => exportBackupFile(state)} data-testid="button-backup-before-restore">Exporter d’abord</Btn>
+              <Btn tone="paper" onClick={backupNow} data-testid="button-backup-before-restore">Exporter d’abord</Btn>
               <Btn tone="tomato" onClick={confirmImport} data-testid="button-restore-confirm">Restaurer</Btn>
             </div>
           </div>
@@ -394,6 +420,12 @@ function Donnees() {
       </Sheet>
 
       <Sheet open={mdOpen} onClose={() => setMdOpen(false)} title="Bilan pour ChatGPT">
+        {backupStale && (
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-[hsl(48_92%_88%)] px-4 py-3" data-testid="banner-backup-reminder">
+            <span className="text-[14px] leading-snug">{state.settings.lastBackupAt ? `${backupAge}.` : 'Pas encore de sauvegarde.'} Profites-en pour en faire une.</span>
+            <Btn tone="paper" onClick={backupNow} className="shrink-0 px-4" data-testid="button-backup-with-summary"><Download size={15} /> Sauver</Btn>
+          </div>
+        )}
         <pre className="max-h-[44dvh] overflow-auto whitespace-pre-wrap rounded-2xl bg-muted/70 p-4 font-sans text-[14px] leading-relaxed" data-testid="text-summary">{md}</pre>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Btn tone="plum" onClick={copyMd} data-testid="button-copy-summary"><Copy size={16} /> Copier</Btn>
@@ -403,7 +435,7 @@ function Donnees() {
 
       <Sheet open={resetOpen} onClose={() => setResetOpen(false)} title="Repartir de zéro ?">
         <p className="text-[15px] leading-relaxed">Cela efface ta progression, tes mots, tes notes et tes desserts, puis remet le plan d’exemple. C’est irréversible — exporte une sauvegarde avant, au cas où.</p>
-        <Btn tone="plum" className="mt-4 w-full" onClick={() => exportBackupFile(state)} data-testid="button-export-before-reset"><Download size={16} /> Exporter d’abord</Btn>
+        <Btn tone="plum" className="mt-4 w-full" onClick={backupNow} data-testid="button-export-before-reset"><Download size={16} /> Exporter d’abord</Btn>
         <div className="mt-3 flex justify-center">
           <ConfirmTap testId="button-reset-confirm" label="Oui, tout effacer" onConfirm={() => { actions.resetAll(); setResetOpen(false); toast({ title: 'Carnet tout neuf' }); }}>
             <Trash2 size={15} /> Tout effacer

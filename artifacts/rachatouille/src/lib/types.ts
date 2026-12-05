@@ -55,6 +55,7 @@ export interface Plan {
   deepSessionMinutes?: number;
   theme?: string;
   learningObjectives?: string[];
+  learnerSnapshot?: LearnerSnapshot;
   days: PlanDay[];
   [key: string]: unknown;
 }
@@ -131,9 +132,36 @@ export interface WeeklyReview {
   answers: Record<string, string>; // question id -> free text (see REVIEW_QUESTIONS)
 }
 
+/**
+ * Qualitative speaking assessment (from ChatGPT conversations or a structured diagnostic).
+ * Deliberately no scores: the brief warns against invented numeric precision.
+ */
+export type AssessmentLevel = 'point fort' | 'en progrès' | 'priorité';
+export const ASSESSMENT_LEVELS: AssessmentLevel[] = ['point fort', 'en progrès', 'priorité'];
+export type AssessmentSource = 'chatgpt' | 'diagnostic';
+
+export interface AssessmentDimension {
+  observation: string;
+  level?: AssessmentLevel;
+}
+
+export interface Assessment {
+  id: string;
+  date: string; // YYYY-MM-DD
+  source: AssessmentSource;
+  focusAreas: string[]; // the 2–4 current priorities
+  dimensions: Record<string, AssessmentDimension>; // e.g. "fluidité", "grammaire"
+  notes?: string;
+  planId?: string; // set when it arrived as a plan's learnerSnapshot
+}
+
+/** `learnerSnapshot` in a plan JSON: an assessment without app-assigned fields. */
+export type LearnerSnapshot = Partial<Omit<Assessment, 'id' | 'planId'>>;
+
 export interface AppSettings {
   createdAt: string;
   lastWelcomeDate?: string; // YYYY-MM-DD of the last time the welcome page was dismissed
+  lastBackupAt?: string; // ISO datetime of the last full JSON backup export
 }
 
 export interface AppState {
@@ -149,6 +177,7 @@ export interface AppState {
   notes: Note[];
   bonus: BonusResource[];
   reviews: Record<string, WeeklyReview>; // keyed by planId
+  assessments: Assessment[]; // oldest first
   settings: AppSettings;
   [key: string]: unknown;
 }

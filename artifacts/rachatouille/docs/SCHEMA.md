@@ -14,7 +14,7 @@ Reference fixture: `src/data/plan-semaine-1.json`.
   "language": "fr-FR",
   "level": "B2 conversationnel, progression vers C1",
   "dateRange": {
-    "startDate": "2026-12-07",         // or null for relative days (starts on import day)
+    "startDate": "2026-12-07",         // or null: the import screen asks for the first day (default: next Monday)
     "endDate": "2026-12-13",           // or null
     "dateMode": "absolute"             // "absolute" | "relative"
   },
@@ -22,6 +22,16 @@ Reference fixture: `src/data/plan-semaine-1.json`.
   "deepSessionMinutes": 60,
   "theme": "…",
   "learningObjectives": ["…"],
+  "learnerSnapshot": {                 // optional but asked for every week: ChatGPT's qualitative point on speaking
+    "date": "2026-12-06",              // optional, defaults to the import day
+    "source": "chatgpt",               // "chatgpt" | "diagnostic"
+    "focusAreas": ["Subjonctif après « il faut que »", "Nuancer une opinion"],
+    "dimensions": {                    // free names; the profile's assessmentDimensions are suggested
+      "fluidité":  { "observation": "…", "level": "point fort" },   // level: "point fort" | "en progrès" | "priorité" (optional)
+      "grammaire": { "observation": "…", "level": "priorité" }
+    },
+    "notes": "Prononciation non évaluée (texte seulement)."   // no numeric scores: the brief warns against invented precision
+  },
   "days": [                            // required, at least one
     {
       "dayId": "day-1",                // required, unique in the plan
@@ -53,6 +63,10 @@ Reference fixture: `src/data/plan-semaine-1.json`.
 }
 ```
 
+### learnerSnapshot → assessments
+
+On import, a usable `learnerSnapshot` is saved in `assessments` with id `<planId>-snapshot` (re-importing the same plan replaces it). Dimensions without an observation and unknown `level` values are dropped. L'Addition shows the latest focus areas ("Mes priorités du moment"), and the ChatGPT bilan includes the last three snapshots so progress can be compared over time.
+
 ### Optional: bonus resources in a plan
 
 A plan may include `"bonusResources": [{ "title", "url", "publisher"?, "description"?, "topic"?, "format"?, "estimatedMinutes"? }]`.
@@ -61,7 +75,7 @@ On import, entries with a title and an http(s) URL are added to La Carte des Des
 ## Weekly review and the ChatGPT handoff
 
 Mon Carnet → Mes données → « Mon bilan de la semaine » stores answers per plan in `reviews` (see below).
-« Bilan pour ChatGPT » builds a Markdown file with the profile, schedule, each activity (resource, URL, planned vs actual minutes, status, feedback), highlights, the review, vocabulary, interests, notes, bonus history, rules for the next plan, a new unique `planId`, and a JSON template. Paste it into ChatGPT, then import the JSON it returns.
+« Bilan pour ChatGPT » builds a Markdown file with the profile, schedule, each activity (resource, URL, planned vs actual minutes, status, feedback), highlights, the review, the last three speaking snapshots, vocabulary, interests, notes, bonus history, rules for the next plan, a new unique `planId`, and a JSON template (including `learnerSnapshot`). The sheet also reminds you to export a backup when the last one is 7+ days old. Paste it into ChatGPT, then import the JSON it returns.
 
 ## Full backup (export file)
 
@@ -98,7 +112,9 @@ Mon Carnet → Mes données → « Mon bilan de la semaine » stores answers per
     "notes": [{ "id": "…", "text": "…", "createdAt": "…" }],
     "bonus": [{ "id": "…", "title": "…", "publisher": "…", "url": "…", "description": "…",
                 "topic": "…", "format": "vidéo", "estimatedMinutes": 13, "addedAt": "…", "done": false }],
-    "settings": { "createdAt": "…", "lastWelcomeDate": "2026-12-04" }
+    "assessments": [{ "id": "semaine-2-snapshot", "date": "2026-12-06", "source": "chatgpt", "planId": "semaine-2",
+                      "focusAreas": ["…"], "dimensions": { "fluidité": { "observation": "…", "level": "point fort" } }, "notes": "…" }],
+    "settings": { "createdAt": "…", "lastWelcomeDate": "2026-12-04", "lastBackupAt": "2026-12-06T23:10:00.000Z" }
   }
 }
 ```

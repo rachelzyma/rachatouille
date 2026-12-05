@@ -106,6 +106,7 @@ export function createInitialState(): AppState {
     notes: [],
     bonus: seedBonus(now),
     reviews: {},
+    assessments: [],
     settings: { createdAt: now },
   };
 }

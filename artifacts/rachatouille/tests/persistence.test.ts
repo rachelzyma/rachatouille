@@ -70,3 +70,43 @@ test('an older save without newer collections is migrated, not lost', async () =
   assert.deepEqual(s.futureField, { keep: true });
   assert.ok(s.notes.length > 0, 'existing notes kept');
 });
+
+test('if loading saved data fails, nothing is written over it (read-only until reload)', async () => {
+  // Real data on disk.
+  _resetStoreForTests();
+  await loadStore();
+  actions.addNote('donnée précieuse');
+  await flushSave();
+  const before = await idbGet<AppState>('state');
+
+  // Next launch: the read fails. The app keeps running on starter content in memory…
+  _resetStoreForTests();
+  await loadStore(() => Promise.reject(new Error('lecture impossible')));
+  const snap = getSnapshot();
+  assert.equal(snap.status, 'error');
+  assert.equal(snap.readOnly, true);
+  // …and taps must not overwrite the real data.
+  actions.addNote('écrit pendant la panne');
+  actions.markWelcomeSeen();
+  await flushSave();
+  const after = await idbGet<AppState>('state');
+  assert.deepEqual(after, before);
+  assert.ok(after!.notes.some((n) => n.text === 'donnée précieuse'));
+
+  // A successful reload reads the real data again and saving resumes.
+  _resetStoreForTests();
+  await loadStore();
+  assert.equal(getSnapshot().readOnly, undefined);
+  assert.ok(getSnapshot().state.notes.some((n) => n.text === 'donnée précieuse'));
+});
+
+test('exporting a backup records lastBackupAt, which survives a restart', async () => {
+  _resetStoreForTests();
+  await loadStore();
+  assert.equal(getSnapshot().state.settings.lastBackupAt, undefined);
+  actions.recordBackup();
+  const at = getSnapshot().state.settings.lastBackupAt;
+  assert.ok(at);
+  await restart();
+  assert.equal(getSnapshot().state.settings.lastBackupAt, at);
+});

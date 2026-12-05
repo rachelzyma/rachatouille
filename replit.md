@@ -34,6 +34,9 @@ A private, mobile-first French immersion PWA (product brief "Mon Français") wit
 - Tabs: Les Petits Plaisirs (today), La Carte des Desserts (bonus), L'Addition (progress), Mon Carnet (Garde-Manger, interests, notes, Mes données).
 - Daily welcome page: quote of the day by date, mot du jour from the Garde-Manger, croissant streak.
 - Activities can be done, skipped without penalty ("Passer pour cette fois"), and rated; L'Addition is computed only from logged data (`src/lib/progress.ts`).
+- Speaking assessments: plans may carry a qualitative `learnerSnapshot` (no scores), saved to `assessments`; L'Addition shows "Mes priorités du moment"; the bilan includes the last 3.
+- If saved data can't be read at startup, the store goes read-only (never writes starter content over real data).
+- Feedback chips/notes save on every tap; the panel opens automatically after "Terminé". Backup reminder uses `settings.lastBackupAt`.
 - Weekly review (Mes données) + Markdown bilan for ChatGPT (`src/lib/markdown.ts`) carry everything needed for the next plan, including a new unique planId and a JSON template. Plans may add `bonusResources` to the Desserts.
 
 ## User preferences
