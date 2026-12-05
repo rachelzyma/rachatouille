@@ -1,0 +1,29 @@
+# BUILD PROMPT — MON FRANÇAIS (VERSION 2)
+
+Build a private, mobile-first Progressive Web App called **Mon Français**. Read all files in this starter pack before coding. `01_CONTEXTE_COMPLET_MON_FRANCAIS.md` is the canonical product and learner requirements document. Do not omit or simplify its requirements.
+
+## Non-negotiable requirements
+1. The app is private, mobile-first, French-first, and installable as a PWA. It is not an App Store app.
+2. Four tabs: Aujourd'hui, Bonus, Évolution, Mon carnet. Today's page is the default.
+3. Today's view shows activities with French instructions, durations, direct links, core vs optional labels, completion state and feedback; allow previous/next day navigation.
+4. Include the complete first-week sample plan from `03_PLAN_SEMAINE_1_IMPORTABLE.json`; the app must load it as starter content.
+5. **JSON IMPORT AND EXPORT ARE CORE MVP FEATURES. BOTH MUST WORK.** Do not defer either to a later phase.
+6. Provide a visible file-picker action to import a `.json` weekly plan. Validate and preview before import. Show understandable errors. Support stable IDs and prevent duplicate activities when the same plan is imported twice.
+7. Provide a visible action to export a complete JSON backup of all user data: profile/preferences, plans, activities, completion states, feedback, vocabulary, interests, notes, progress/diagnostics and settings. The exported file must be valid, versioned JSON and re-importable.
+8. Test JSON round-trip integrity: export all data, import into a clean app, compare record counts and key values. Include invalid-file and duplicate-import tests.
+9. Keep data locally in IndexedDB for MVP; clearly explain local-only storage and backup needs. No login or cloud sync required.
+10. Include a way to export a concise Markdown progress/feedback summary for the learner to paste into ChatGPT. ChatGPT creates the next plan as JSON; the learner imports it. The app must not claim it can access ChatGPT conversations or memory automatically.
+11. Keep source portable and user-owned. Use React + TypeScript + Vite (or explain a compelling alternative), PWA manifest/service worker, a clear README and documented schema. No Replit-only runtime. No client-side secrets or API keys.
+
+## Implementation approach
+Build in increments, but do not mark the MVP complete until import and export both work:
+- First create the mobile app shell, navigation and sample week.
+- Then implement IndexedDB persistence, Bonus, progress, vocabulary, interests and notes.
+- Implement full JSON import/export and the ChatGPT handoff.
+- Add validation, error states, accessibility, tests, PWA setup and documentation.
+
+## Design direction
+Calm, polished, editorial, practical. Strong typography and whitespace; compact cards; thumb-friendly controls; no clutter or gamified streak pressure. Use French labels and natural instructions. It should feel like a personal culture/learning companion, not a school portal.
+
+## Before declaring completion
+Run through every acceptance test in Section 12 of the context file. Report honestly what passed, failed or remains incomplete. Do not claim a feature works unless it has been implemented and tested.

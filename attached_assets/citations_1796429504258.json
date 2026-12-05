@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 1,
+    "citation": "Petit à petit, l'oiseau fait son nid.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 2,
+    "citation": "C'est en forgeant qu'on devient forgeron.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 3,
+    "citation": "Rome ne s'est pas faite en un jour.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 4,
+    "citation": "L'appétit vient en mangeant.",
+    "auteur": "Rabelais",
+    "theme": "persévérance"
+  },
+  {
+    "id": 5,
+    "citation": "Vouloir, c'est pouvoir.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 6,
+    "citation": "Qui ne risque rien n'a rien.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 7,
+    "citation": "Tout vient à point à qui sait attendre.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 8,
+    "citation": "Le temps est un grand maître, dit-on. Le malheur est qu'il tue ses élèves.",
+    "auteur": "Hector Berlioz",
+    "theme": "persévérance"
+  },
+  {
+    "id": 9,
+    "citation": "Le seul véritable voyage… ce ne serait pas d'aller vers de nouveaux paysages, mais d'avoir d'autres yeux.",
+    "auteur": "Marcel Proust",
+    "theme": "voyage"
+  },
+  {
+    "id": 10,
+    "citation": "Paris est toujours une bonne idée.",
+    "auteur": "Audrey Hepburn, Sabrina",
+    "theme": "voyage"
+  },
+  {
+    "id": 11,
+    "citation": "Tout le monde peut cuisiner !",
+    "auteur": "Gusteau, Ratatouille",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 12,
+    "citation": "Dis-moi ce que tu manges, je te dirai ce que tu es.",
+    "auteur": "Brillat-Savarin",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 13,
+    "citation": "La découverte d'un mets nouveau fait plus pour le bonheur du genre humain que la découverte d'une étoile.",
+    "auteur": "Brillat-Savarin",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 14,
+    "citation": "On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "cœur"
+  },
+  {
+    "id": 15,
+    "citation": "Le cœur a ses raisons que la raison ne connaît point.",
+    "auteur": "Blaise Pascal",
+    "theme": "cœur"
+  },
+  {
+    "id": 16,
+    "citation": "Il n'y a qu'un bonheur dans la vie, c'est d'aimer et d'être aimé.",
+    "auteur": "George Sand",
+    "theme": "cœur"
+  },
+  {
+    "id": 17,
+    "citation": "Le bonheur n'est pas chose aisée : il est très difficile de le trouver en nous, et impossible de le trouver ailleurs.",
+    "auteur": "Chamfort",
+    "theme": "cœur"
+  },
+  {
+    "id": 18,
+    "citation": "Les temps sont durs pour les rêveurs.",
+    "auteur": "Le Fabuleux Destin d'Amélie Poulain",
+    "theme": "cœur"
+  },
+  {
+    "id": 19,
+    "citation": "Il faut cultiver notre jardin.",
+    "auteur": "Voltaire",
+    "theme": "réflexion"
+  },
+  {
+    "id": 20,
+    "citation": "Il faut imaginer Sisyphe heureux.",
+    "auteur": "Albert Camus",
+    "theme": "réflexion"
+  },
+  {
+    "id": 21,
+    "citation": "Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",
+    "auteur": "Albert Camus",
+    "theme": "réflexion"
+  },
+  {
+    "id": 22,
+    "citation": "La vraie générosité envers l'avenir consiste à tout donner au présent.",
+    "auteur": "Albert Camus",
+    "theme": "réflexion"
+  },
+  {
+    "id": 23,
+    "citation": "Le doute n'est pas un état bien agréable, mais l'assurance est un état ridicule.",
+    "auteur": "Voltaire",
+    "theme": "réflexion"
+  },
+  {
+    "id": 24,
+    "citation": "On ne naît pas femme : on le devient.",
+    "auteur": "Simone de Beauvoir",
+    "theme": "réflexion"
+  },
+  {
+    "id": 25,
+    "citation": "L'imagination est la reine du vrai.",
+    "auteur": "Charles Baudelaire",
+    "theme": "réflexion"
+  },
+  {
+    "id": 26,
+    "citation": "On résiste à l'invasion des armées ; on ne résiste pas à l'invasion des idées.",
+    "auteur": "Victor Hugo",
+    "theme": "réflexion"
+  },
+  {
+    "id": 27,
+    "citation": "Je pense, donc je suis.",
+    "auteur": "René Descartes",
+    "theme": "réflexion"
+  },
+  {
+    "id": 28,
+    "citation": "La patience est amère, mais son fruit est doux.",
+    "auteur": "Attribuée à Jean-Jacques Rousseau",
+    "theme": "réflexion"
+  },
+  {
+    "id": 29,
+    "citation": "Après la pluie, le beau temps.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 30,
+    "citation": "L'habit ne fait pas le moine.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 31,
+    "citation": "Il ne faut pas vendre la peau de l'ours avant de l'avoir tué.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 32,
+    "citation": "Les petits ruisseaux font les grandes rivières.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 33,
+    "citation": "Qui veut voyager loin ménage sa monture.",
+    "auteur": "Proverbe",
+    "theme": "voyage"
+  },
+  {
+    "id": 34,
+    "citation": "Chaque chose en son temps.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 35,
+    "citation": "Il n'y a pas de fumée sans feu.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 36,
+    "citation": "La nuit porte conseil.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 37,
+    "citation": "Mieux vaut tard que jamais.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 38,
+    "citation": "Pierre qui roule n'amasse pas mousse.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 39,
+    "citation": "Qui vivra verra.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 40,
+    "citation": "Il ne faut jamais dire : « Fontaine, je ne boirai pas de ton eau. »",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 41,
+    "citation": "Quand on veut, on peut.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 42,
+    "citation": "Les bons comptes font les bons amis.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 43,
+    "citation": "L'union fait la force.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 44,
+    "citation": "À cœur vaillant rien d'impossible.",
+    "auteur": "Devise de Jacques Cœur",
+    "theme": "persévérance"
+  },
+  {
+    "id": 45,
+    "citation": "Il faut battre le fer pendant qu'il est chaud.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 46,
+    "citation": "Les murs ont des oreilles.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 47,
+    "citation": "Loin des yeux, loin du cœur.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 48,
+    "citation": "Qui sème le vent récolte la tempête.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 49,
+    "citation": "Qui se ressemble s'assemble.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 50,
+    "citation": "Il faut tourner sept fois sa langue dans sa bouche avant de parler.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 51,
+    "citation": "La parole est d'argent, mais le silence est d'or.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 52,
+    "citation": "Mieux vaut prévenir que guérir.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 53,
+    "citation": "Ce n'est pas la mer à boire.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 54,
+    "citation": "Il n'est jamais trop tard pour bien faire.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 55,
+    "citation": "Chacun voit midi à sa porte.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 56,
+    "citation": "Les absents ont toujours tort.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 57,
+    "citation": "L'occasion fait le larron.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 58,
+    "citation": "Quand le chat n'est pas là, les souris dansent.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 59,
+    "citation": "Un malheur n'arrive jamais seul.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 60,
+    "citation": "Tout est bien qui finit bien.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 61,
+    "citation": "Qui ne dit mot consent.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 62,
+    "citation": "À chaque jour suffit sa peine.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 63,
+    "citation": "Il ne faut pas mettre la charrue avant les bœufs.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 64,
+    "citation": "On n'apprend pas à un vieux singe à faire la grimace.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 65,
+    "citation": "Rira bien qui rira le dernier.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 66,
+    "citation": "À l'impossible nul n'est tenu.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 67,
+    "citation": "Qui va à la chasse perd sa place.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 68,
+    "citation": "L'argent ne fait pas le bonheur.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 69,
+    "citation": "Le temps, c'est de l'argent.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 70,
+    "citation": "On ne fait pas d'omelette sans casser des œufs.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 71,
+    "citation": "Il vaut mieux être seul que mal accompagné.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 72,
+    "citation": "Les chiens aboient, la caravane passe.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 73,
+    "citation": "La fortune sourit aux audacieux.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 74,
+    "citation": "Doucement le matin, pas trop vite le soir.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 75,
+    "citation": "Tout ce qui brille n'est pas or.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 76,
+    "citation": "C'est dans les vieux pots qu'on fait les meilleures soupes.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 77,
+    "citation": "L'erreur est humaine.",
+    "auteur": "Proverbe",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 78,
+    "citation": "Le mieux est l'ennemi du bien.",
+    "auteur": "Voltaire",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 79,
+    "citation": "Autres temps, autres mœurs.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 80,
+    "citation": "Plus on est de fous, plus on rit.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 81,
+    "citation": "Les goûts et les couleurs, ça ne se discute pas.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 82,
+    "citation": "Il faut de tout pour faire un monde.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 83,
+    "citation": "Après l'effort, le réconfort.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 84,
+    "citation": "Rien ne se perd, rien ne se crée, tout se transforme.",
+    "auteur": "D'après Antoine Lavoisier",
+    "theme": "réflexion"
+  },
+  {
+    "id": 85,
+    "citation": "Qui trop embrasse mal étreint.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 86,
+    "citation": "Paris vaut bien une messe.",
+    "auteur": "Attribuée à Henri IV",
+    "theme": "voyage"
+  },
+  {
+    "id": 87,
+    "citation": "Bien faire et laisser dire.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 88,
+    "citation": "Mains froides, cœur chaud.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 89,
+    "citation": "À quelque chose malheur est bon.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 90,
+    "citation": "L'espoir fait vivre.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 91,
+    "citation": "Qui cherche trouve.",
+    "auteur": "Proverbe",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 92,
+    "citation": "Jamais deux sans trois.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 93,
+    "citation": "La vérité sort de la bouche des enfants.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 94,
+    "citation": "Le jeu n'en vaut pas la chandelle.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 95,
+    "citation": "Comme on fait son lit, on se couche.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 96,
+    "citation": "Chose promise, chose due.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 97,
+    "citation": "La faim chasse le loup du bois.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 98,
+    "citation": "Il n'y a pas de sot métier.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 99,
+    "citation": "Nul n'est prophète en son pays.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 100,
+    "citation": "Les apparences sont trompeuses.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 101,
+    "citation": "Ce qui est fait n'est plus à faire.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 102,
+    "citation": "Faute de grives, on mange des merles.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 103,
+    "citation": "Qui dort dîne.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 104,
+    "citation": "Il ne faut pas réveiller le chat qui dort.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 105,
+    "citation": "Une hirondelle ne fait pas le printemps.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 106,
+    "citation": "En avril, ne te découvre pas d'un fil ; en mai, fais ce qu'il te plaît.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 107,
+    "citation": "Noël au balcon, Pâques au tison.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 108,
+    "citation": "Le soleil luit pour tout le monde.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 109,
+    "citation": "Il n'y a que le premier pas qui coûte.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 110,
+    "citation": "Mieux vaut un petit chez soi qu'un grand chez les autres.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 111,
+    "citation": "Tant va la cruche à l'eau qu'à la fin elle se casse.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 112,
+    "citation": "Plaie d'argent n'est pas mortelle.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 113,
+    "citation": "Les grands esprits se rencontrent.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 114,
+    "citation": "On ne prête qu'aux riches.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 115,
+    "citation": "Il faut laver son linge sale en famille.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 116,
+    "citation": "Bon sang ne saurait mentir.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 117,
+    "citation": "Il n'y a pas de rose sans épines.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 118,
+    "citation": "Chaque médaille a son revers.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 119,
+    "citation": "À chacun son métier, et les vaches seront bien gardées.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 120,
+    "citation": "Le vin est tiré, il faut le boire.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 121,
+    "citation": "Les paroles s'envolent, les écrits restent.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 122,
+    "citation": "Quand on parle du loup, on en voit la queue.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 123,
+    "citation": "Le ridicule ne tue pas.",
+    "auteur": "Proverbe",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 124,
+    "citation": "On récolte ce que l'on sème.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 125,
+    "citation": "Impossible n'est pas français.",
+    "auteur": "Attribuée à Napoléon Bonaparte",
+    "theme": "persévérance"
+  },
+  {
+    "id": 126,
+    "citation": "L'avenir appartient à ceux qui se lèvent tôt.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 127,
+    "citation": "Avec des si, on mettrait Paris en bouteille.",
+    "auteur": "Proverbe",
+    "theme": "voyage"
+  },
+  {
+    "id": 128,
+    "citation": "C'est la goutte d'eau qui fait déborder le vase.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 129,
+    "citation": "Il faut garder une poire pour la soif.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 130,
+    "citation": "Pas à pas, on va loin.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 131,
+    "citation": "Il ne faut pas courir deux lièvres à la fois.",
+    "auteur": "Proverbe",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 132,
+    "citation": "Vivre et laisser vivre.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 133,
+    "citation": "Mieux vaut faire envie que pitié.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 134,
+    "citation": "On ne change pas une équipe qui gagne.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 135,
+    "citation": "Petite pluie abat grand vent.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 136,
+    "citation": "Qui paie ses dettes s'enrichit.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 137,
+    "citation": "Tout nouveau, tout beau.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 138,
+    "citation": "Abondance de biens ne nuit pas.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 139,
+    "citation": "Les conseilleurs ne sont pas les payeurs.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 140,
+    "citation": "Ce sont les tonneaux vides qui font le plus de bruit.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 141,
+    "citation": "Il n'y a pas plus sourd que celui qui ne veut pas entendre.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 142,
+    "citation": "Bien mal acquis ne profite jamais.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 143,
+    "citation": "On n'est jamais si bien servi que par soi-même.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 144,
+    "citation": "Une fois n'est pas coutume.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 145,
+    "citation": "Il faut rendre à César ce qui est à César.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 146,
+    "citation": "Il n'est pire eau que l'eau qui dort.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 147,
+    "citation": "Faire et défaire, c'est toujours travailler.",
+    "auteur": "Proverbe",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 148,
+    "citation": "Au royaume des aveugles, les borgnes sont rois.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 149,
+    "citation": "Le temps guérit tout.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 150,
+    "citation": "Qui veut la fin veut les moyens.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 151,
+    "citation": "La patience est mère de toutes les vertus.",
+    "auteur": "Proverbe",
+    "theme": "persévérance"
+  },
+  {
+    "id": 152,
+    "citation": "C'est au pied du mur qu'on voit le maçon.",
+    "auteur": "Proverbe",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 153,
+    "citation": "La musique adoucit les mœurs.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 154,
+    "citation": "Il n'est sauce que d'appétit.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 155,
+    "citation": "L'amour est aveugle.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 156,
+    "citation": "Les amis de nos amis sont nos amis.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 157,
+    "citation": "On ne peut pas avoir le beurre et l'argent du beurre.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 158,
+    "citation": "Chacun son goût.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 159,
+    "citation": "Les voyages forment la jeunesse.",
+    "auteur": "Proverbe",
+    "theme": "voyage"
+  },
+  {
+    "id": 160,
+    "citation": "Il y a loin de la coupe aux lèvres.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 161,
+    "citation": "Ventre affamé n'a point d'oreilles.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 162,
+    "citation": "Petit poisson deviendra grand.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "persévérance"
+  },
+  {
+    "id": 163,
+    "citation": "Qui aime bien châtie bien.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 164,
+    "citation": "Il faut que jeunesse se passe.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 165,
+    "citation": "À bon entendeur, salut.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 166,
+    "citation": "Tel est pris qui croyait prendre.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 167,
+    "citation": "Aide-toi, le ciel t'aidera.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "persévérance"
+  },
+  {
+    "id": 168,
+    "citation": "Rien ne sert de courir ; il faut partir à point.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "persévérance"
+  },
+  {
+    "id": 169,
+    "citation": "La raison du plus fort est toujours la meilleure.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "réflexion"
+  },
+  {
+    "id": 170,
+    "citation": "On a souvent besoin d'un plus petit que soi.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 171,
+    "citation": "Patience et longueur de temps font plus que force ni que rage.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "persévérance"
+  },
+  {
+    "id": 172,
+    "citation": "Tout flatteur vit aux dépens de celui qui l'écoute.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 173,
+    "citation": "Un tiens vaut mieux que deux tu l'auras.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 174,
+    "citation": "Travaillez, prenez de la peine : c'est le fonds qui manque le moins.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "persévérance"
+  },
+  {
+    "id": 175,
+    "citation": "Rien ne pèse tant qu'un secret.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 176,
+    "citation": "En toute chose il faut considérer la fin.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 177,
+    "citation": "La méfiance est mère de la sûreté.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "sagesse"
+  },
+  {
+    "id": 178,
+    "citation": "Je plie, et ne romps pas.",
+    "auteur": "Jean de La Fontaine",
+    "theme": "persévérance"
+  },
+  {
+    "id": 179,
+    "citation": "Amour, amour, quand tu nous tiens, on peut bien dire : Adieu prudence !",
+    "auteur": "Jean de La Fontaine",
+    "theme": "cœur"
+  },
+  {
+    "id": 180,
+    "citation": "Cent fois sur le métier remettez votre ouvrage.",
+    "auteur": "Nicolas Boileau",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 181,
+    "citation": "Ce que l'on conçoit bien s'énonce clairement, et les mots pour le dire arrivent aisément.",
+    "auteur": "Nicolas Boileau",
+    "theme": "langage"
+  },
+  {
+    "id": 182,
+    "citation": "Hâtez-vous lentement.",
+    "auteur": "Nicolas Boileau",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 183,
+    "citation": "Il faut manger pour vivre et non pas vivre pour manger.",
+    "auteur": "Molière",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 184,
+    "citation": "Le chemin est long du projet à la chose.",
+    "auteur": "Molière",
+    "theme": "persévérance"
+  },
+  {
+    "id": 185,
+    "citation": "Plus on aime quelqu'un, moins il faut qu'on le flatte.",
+    "auteur": "Molière",
+    "theme": "cœur"
+  },
+  {
+    "id": 186,
+    "citation": "Les gens de qualité savent tout sans avoir jamais rien appris.",
+    "auteur": "Molière",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 187,
+    "citation": "À vaincre sans péril, on triomphe sans gloire.",
+    "auteur": "Pierre Corneille",
+    "theme": "persévérance"
+  },
+  {
+    "id": 188,
+    "citation": "Aux âmes bien nées, la valeur n'attend point le nombre des années.",
+    "auteur": "Pierre Corneille",
+    "theme": "persévérance"
+  },
+  {
+    "id": 189,
+    "citation": "Chassez le naturel, il revient au galop.",
+    "auteur": "Destouches",
+    "theme": "sagesse"
+  },
+  {
+    "id": 190,
+    "citation": "La critique est aisée, et l'art est difficile.",
+    "auteur": "Destouches",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 191,
+    "citation": "Nous avons tous assez de force pour supporter les maux d'autrui.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 192,
+    "citation": "L'absence diminue les médiocres passions et augmente les grandes, comme le vent éteint les bougies et allume le feu.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "cœur"
+  },
+  {
+    "id": 193,
+    "citation": "On n'est jamais si heureux ni si malheureux qu'on s'imagine.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 194,
+    "citation": "La philosophie triomphe aisément des maux passés et des maux à venir, mais les maux présents triomphent d'elle.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 195,
+    "citation": "Il est plus honteux de se défier de ses amis que d'en être trompé.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "cœur"
+  },
+  {
+    "id": 196,
+    "citation": "Rien n'empêche tant d'être naturel que l'envie de le paraître.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 197,
+    "citation": "Si nous n'avions point de défauts, nous ne prendrions pas tant de plaisir à en remarquer dans les autres.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 198,
+    "citation": "Le soleil ni la mort ne se peuvent regarder fixement.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 199,
+    "citation": "L'esprit est toujours la dupe du cœur.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "cœur"
+  },
+  {
+    "id": 200,
+    "citation": "Il est plus aisé d'être sage pour les autres que de l'être pour soi-même.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "sagesse"
+  },
+  {
+    "id": 201,
+    "citation": "Nous promettons selon nos espérances, et nous tenons selon nos craintes.",
+    "auteur": "François de La Rochefoucauld",
+    "theme": "réflexion"
+  },
+  {
+    "id": 202,
+    "citation": "L'homme n'est qu'un roseau, le plus faible de la nature ; mais c'est un roseau pensant.",
+    "auteur": "Blaise Pascal",
+    "theme": "réflexion"
+  },
+  {
+    "id": 203,
+    "citation": "Tout le malheur des hommes vient d'une seule chose, qui est de ne savoir pas demeurer en repos dans une chambre.",
+    "auteur": "Blaise Pascal",
+    "theme": "réflexion"
+  },
+  {
+    "id": 204,
+    "citation": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte.",
+    "auteur": "Blaise Pascal",
+    "theme": "langage"
+  },
+  {
+    "id": 205,
+    "citation": "Le silence éternel de ces espaces infinis m'effraie.",
+    "auteur": "Blaise Pascal",
+    "theme": "réflexion"
+  },
+  {
+    "id": 206,
+    "citation": "Le nez de Cléopâtre : s'il eût été plus court, toute la face de la terre aurait changé.",
+    "auteur": "Blaise Pascal",
+    "theme": "réflexion"
+  },
+  {
+    "id": 207,
+    "citation": "Vérité en deçà des Pyrénées, erreur au-delà.",
+    "auteur": "Blaise Pascal",
+    "theme": "voyage"
+  },
+  {
+    "id": 208,
+    "citation": "Que sais-je ?",
+    "auteur": "Michel de Montaigne",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 209,
+    "citation": "Parce que c'était lui, parce que c'était moi.",
+    "auteur": "Michel de Montaigne",
+    "theme": "cœur"
+  },
+  {
+    "id": 210,
+    "citation": "Je veux que la mort me trouve plantant mes choux.",
+    "auteur": "Michel de Montaigne",
+    "theme": "réflexion"
+  },
+  {
+    "id": 211,
+    "citation": "Chaque homme porte la forme entière de l'humaine condition.",
+    "auteur": "Michel de Montaigne",
+    "theme": "réflexion"
+  },
+  {
+    "id": 212,
+    "citation": "Plutôt une tête bien faite que bien pleine.",
+    "auteur": "D'après Michel de Montaigne",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 213,
+    "citation": "La plus expresse marque de la sagesse, c'est une éjouissance constante.",
+    "auteur": "Michel de Montaigne",
+    "theme": "sagesse"
+  },
+  {
+    "id": 214,
+    "citation": "Le monde n'est qu'une branloire pérenne.",
+    "auteur": "Michel de Montaigne",
+    "theme": "réflexion"
+  },
+  {
+    "id": 215,
+    "citation": "Le bon sens est la chose du monde la mieux partagée.",
+    "auteur": "René Descartes",
+    "theme": "réflexion"
+  },
+  {
+    "id": 216,
+    "citation": "Le travail éloigne de nous trois grands maux : l'ennui, le vice et le besoin.",
+    "auteur": "Voltaire",
+    "theme": "persévérance"
+  },
+  {
+    "id": 217,
+    "citation": "Le superflu, chose très nécessaire.",
+    "auteur": "Voltaire",
+    "theme": "réflexion"
+  },
+  {
+    "id": 218,
+    "citation": "Si Dieu n'existait pas, il faudrait l'inventer.",
+    "auteur": "Voltaire",
+    "theme": "réflexion"
+  },
+  {
+    "id": 219,
+    "citation": "Le secret d'ennuyer est celui de tout dire.",
+    "auteur": "Voltaire",
+    "theme": "langage"
+  },
+  {
+    "id": 220,
+    "citation": "Le paradis terrestre est où je suis.",
+    "auteur": "Voltaire",
+    "theme": "cœur"
+  },
+  {
+    "id": 221,
+    "citation": "L'homme est né libre, et partout il est dans les fers.",
+    "auteur": "Jean-Jacques Rousseau",
+    "theme": "réflexion"
+  },
+  {
+    "id": 222,
+    "citation": "On doit exiger de moi que je cherche la vérité, mais non que je la trouve.",
+    "auteur": "Denis Diderot",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 223,
+    "citation": "Je n'ai jamais eu de chagrin qu'une heure de lecture ne m'ait ôté.",
+    "auteur": "Montesquieu",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 224,
+    "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
+    "auteur": "Chamfort",
+    "theme": "cœur"
+  },
+  {
+    "id": 225,
+    "citation": "Les grandes pensées viennent du cœur.",
+    "auteur": "Vauvenargues",
+    "theme": "cœur"
+  },
+  {
+    "id": 226,
+    "citation": "Enseigner, c'est apprendre deux fois.",
+    "auteur": "Joseph Joubert",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 227,
+    "citation": "Tout est dit, et l'on vient trop tard.",
+    "auteur": "Jean de La Bruyère",
+    "theme": "langage"
+  },
+  {
+    "id": 228,
+    "citation": "Le plaisir de la critique nous ôte celui d'être vivement touchés de très belles choses.",
+    "auteur": "Jean de La Bruyère",
+    "theme": "réflexion"
+  },
+  {
+    "id": 229,
+    "citation": "Science sans conscience n'est que ruine de l'âme.",
+    "auteur": "Rabelais",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 230,
+    "citation": "Le rire est le propre de l'homme.",
+    "auteur": "D'après Rabelais",
+    "theme": "cœur"
+  },
+  {
+    "id": 231,
+    "citation": "La musique exprime ce qui ne peut être dit et sur quoi il est impossible de rester silencieux.",
+    "auteur": "Victor Hugo",
+    "theme": "langage"
+  },
+  {
+    "id": 232,
+    "citation": "Ceux qui vivent, ce sont ceux qui luttent.",
+    "auteur": "Victor Hugo",
+    "theme": "persévérance"
+  },
+  {
+    "id": 233,
+    "citation": "Respirer Paris, cela conserve l'âme.",
+    "auteur": "Victor Hugo",
+    "theme": "voyage"
+  },
+  {
+    "id": 234,
+    "citation": "Il n'y a ni mauvaises herbes ni mauvais hommes. Il n'y a que de mauvais cultivateurs.",
+    "auteur": "Victor Hugo",
+    "theme": "réflexion"
+  },
+  {
+    "id": 235,
+    "citation": "La forme, c'est le fond qui remonte à la surface.",
+    "auteur": "Victor Hugo",
+    "theme": "langage"
+  },
+  {
+    "id": 236,
+    "citation": "La liberté commence où l'ignorance finit.",
+    "auteur": "Victor Hugo",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 237,
+    "citation": "Toute la sagesse humaine sera dans ces deux mots : attendre et espérer !",
+    "auteur": "Alexandre Dumas",
+    "theme": "persévérance"
+  },
+  {
+    "id": 238,
+    "citation": "Tous pour un, un pour tous !",
+    "auteur": "Alexandre Dumas",
+    "theme": "cœur"
+  },
+  {
+    "id": 239,
+    "citation": "La gloire est le soleil des morts.",
+    "auteur": "Honoré de Balzac",
+    "theme": "réflexion"
+  },
+  {
+    "id": 240,
+    "citation": "La beauté n'est que la promesse du bonheur.",
+    "auteur": "Stendhal",
+    "theme": "cœur"
+  },
+  {
+    "id": 241,
+    "citation": "Lisez pour vivre.",
+    "auteur": "Gustave Flaubert",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 242,
+    "citation": "Il ne faut pas toucher aux idoles : la dorure en reste aux mains.",
+    "auteur": "Gustave Flaubert",
+    "theme": "réflexion"
+  },
+  {
+    "id": 243,
+    "citation": "La vérité est en marche, et rien ne l'arrêtera.",
+    "auteur": "Émile Zola",
+    "theme": "persévérance"
+  },
+  {
+    "id": 244,
+    "citation": "Qu'importe le flacon, pourvu qu'on ait l'ivresse.",
+    "auteur": "Alfred de Musset",
+    "theme": "cœur"
+  },
+  {
+    "id": 245,
+    "citation": "La vie est un sommeil, l'amour en est le rêve.",
+    "auteur": "Alfred de Musset",
+    "theme": "cœur"
+  },
+  {
+    "id": 246,
+    "citation": "Un seul être vous manque, et tout est dépeuplé.",
+    "auteur": "Alphonse de Lamartine",
+    "theme": "cœur"
+  },
+  {
+    "id": 247,
+    "citation": "Ô temps, suspends ton vol !",
+    "auteur": "Alphonse de Lamartine",
+    "theme": "cœur"
+  },
+  {
+    "id": 248,
+    "citation": "Il faut être toujours ivre. Tout est là.",
+    "auteur": "Charles Baudelaire",
+    "theme": "cœur"
+  },
+  {
+    "id": 249,
+    "citation": "Je est un autre.",
+    "auteur": "Arthur Rimbaud",
+    "theme": "réflexion"
+  },
+  {
+    "id": 250,
+    "citation": "Il faut être absolument moderne.",
+    "auteur": "Arthur Rimbaud",
+    "theme": "réflexion"
+  },
+  {
+    "id": 251,
+    "citation": "Il est grand temps de rallumer les étoiles.",
+    "auteur": "Guillaume Apollinaire",
+    "theme": "cœur"
+  },
+  {
+    "id": 252,
+    "citation": "Partir, c'est mourir un peu.",
+    "auteur": "Edmond Haraucourt",
+    "theme": "voyage"
+  },
+  {
+    "id": 253,
+    "citation": "Le vent se lève !… Il faut tenter de vivre !",
+    "auteur": "Paul Valéry",
+    "theme": "persévérance"
+  },
+  {
+    "id": 254,
+    "citation": "Laissons les jolies femmes aux hommes sans imagination.",
+    "auteur": "Marcel Proust",
+    "theme": "cœur"
+  },
+  {
+    "id": 255,
+    "citation": "Soyons reconnaissants aux personnes qui nous donnent du bonheur ; elles sont les charmants jardiniers par qui nos âmes sont fleuries.",
+    "auteur": "Marcel Proust",
+    "theme": "cœur"
+  },
+  {
+    "id": 256,
+    "citation": "Les vrais paradis sont les paradis qu'on a perdus.",
+    "auteur": "Marcel Proust",
+    "theme": "réflexion"
+  },
+  {
+    "id": 257,
+    "citation": "Le bonheur est salutaire pour les corps, mais c'est le chagrin qui développe les forces de l'esprit.",
+    "auteur": "Marcel Proust",
+    "theme": "réflexion"
+  },
+  {
+    "id": 258,
+    "citation": "C'est le temps que tu as perdu pour ta rose qui fait ta rose si importante.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "cœur"
+  },
+  {
+    "id": 259,
+    "citation": "Tu deviens responsable pour toujours de ce que tu as apprivoisé.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "cœur"
+  },
+  {
+    "id": 260,
+    "citation": "Toutes les grandes personnes ont d'abord été des enfants. Mais peu d'entre elles s'en souviennent.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "réflexion"
+  },
+  {
+    "id": 261,
+    "citation": "Aimer, ce n'est point nous regarder l'un l'autre, mais regarder ensemble dans la même direction.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "cœur"
+  },
+  {
+    "id": 262,
+    "citation": "Pour ce qui est de l'avenir, il ne s'agit pas de le prévoir, mais de le rendre possible.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "persévérance"
+  },
+  {
+    "id": 263,
+    "citation": "Il semble que la perfection soit atteinte non quand il n'y a plus rien à ajouter, mais quand il n'y a plus rien à retrancher.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 264,
+    "citation": "Ce qui embellit le désert, c'est qu'il cache un puits quelque part.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "voyage"
+  },
+  {
+    "id": 265,
+    "citation": "Le langage est source de malentendus.",
+    "auteur": "Antoine de Saint-Exupéry",
+    "theme": "langage"
+  },
+  {
+    "id": 266,
+    "citation": "L'automne est un deuxième printemps où chaque feuille est une fleur.",
+    "auteur": "Albert Camus",
+    "theme": "cœur"
+  },
+  {
+    "id": 267,
+    "citation": "Mal nommer les choses, c'est ajouter au malheur du monde.",
+    "auteur": "D'après Albert Camus",
+    "theme": "langage"
+  },
+  {
+    "id": 268,
+    "citation": "L'existence précède l'essence.",
+    "auteur": "Jean-Paul Sartre",
+    "theme": "réflexion"
+  },
+  {
+    "id": 269,
+    "citation": "L'homme est condamné à être libre.",
+    "auteur": "Jean-Paul Sartre",
+    "theme": "réflexion"
+  },
+  {
+    "id": 270,
+    "citation": "Il faut suivre sa pente, mais en montant.",
+    "auteur": "André Gide",
+    "theme": "persévérance"
+  },
+  {
+    "id": 271,
+    "citation": "Que l'importance soit dans ton regard, non dans la chose regardée.",
+    "auteur": "André Gide",
+    "theme": "réflexion"
+  },
+  {
+    "id": 272,
+    "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
+    "auteur": "Alain",
+    "theme": "persévérance"
+  },
+  {
+    "id": 273,
+    "citation": "L'attention est la forme la plus rare et la plus pure de la générosité.",
+    "auteur": "Simone Weil",
+    "theme": "cœur"
+  },
+  {
+    "id": 274,
+    "citation": "Voyager est, quoi qu'on en dise, un des plus tristes plaisirs de la vie.",
+    "auteur": "Madame de Staël",
+    "theme": "voyage"
+  },
+  {
+    "id": 275,
+    "citation": "Le meilleur moyen de réaliser ses rêves, c'est de se réveiller.",
+    "auteur": "Attribuée à Paul Valéry",
+    "theme": "persévérance"
+  },
+  {
+    "id": 276,
+    "citation": "Le verbe aimer est difficile à conjuguer : son passé n'est pas simple, son présent n'est qu'indicatif, et son futur est toujours conditionnel.",
+    "auteur": "Attribuée à Jean Cocteau",
+    "theme": "langage"
+  },
+  {
+    "id": 277,
+    "citation": "Le hasard ne favorise que les esprits préparés.",
+    "auteur": "Louis Pasteur",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 278,
+    "citation": "Dans la vie, rien n'est à craindre, tout est à comprendre.",
+    "auteur": "Marie Curie",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 279,
+    "citation": "La mode se démode, le style jamais.",
+    "auteur": "Attribuée à Coco Chanel",
+    "theme": "réflexion"
+  },
+  {
+    "id": 280,
+    "citation": "Convier quelqu'un, c'est se charger de son bonheur pendant tout le temps qu'il est sous notre toit.",
+    "auteur": "Brillat-Savarin",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 281,
+    "citation": "Le Créateur, en obligeant l'homme à manger pour vivre, l'y invite par l'appétit et l'en récompense par le plaisir.",
+    "auteur": "Brillat-Savarin",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 282,
+    "citation": "La bonne cuisine est la base du véritable bonheur.",
+    "auteur": "Attribuée à Auguste Escoffier",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 283,
+    "citation": "Il faut que le cœur se brise ou se bronze.",
+    "auteur": "Chamfort",
+    "theme": "cœur"
+  },
+  {
+    "id": 284,
+    "citation": "Les grandes douleurs sont muettes.",
+    "auteur": "Proverbe",
+    "theme": "cœur"
+  },
+  {
+    "id": 285,
+    "citation": "Qui s'excuse s'accuse.",
+    "auteur": "Proverbe",
+    "theme": "langage"
+  },
+  {
+    "id": 286,
+    "citation": "Chat échaudé craint l'eau froide.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 287,
+    "citation": "Les jours se suivent et ne se ressemblent pas.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 288,
+    "citation": "Il faut savoir raison garder.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 289,
+    "citation": "Il ne faut pas jeter le bébé avec l'eau du bain.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 290,
+    "citation": "Il faut savoir mettre de l'eau dans son vin.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 291,
+    "citation": "Les promesses n'engagent que ceux qui les écoutent.",
+    "auteur": "Attribuée à Henri Queuille",
+    "theme": "langage"
+  },
+  {
+    "id": 292,
+    "citation": "Rien n'est plus dangereux qu'une idée, quand on n'a qu'une idée.",
+    "auteur": "Alain",
+    "theme": "réflexion"
+  },
+  {
+    "id": 293,
+    "citation": "Penser, c'est dire non.",
+    "auteur": "Alain",
+    "theme": "réflexion"
+  },
+  {
+    "id": 294,
+    "citation": "Il faut toujours dire ce que l'on voit. Surtout il faut toujours, ce qui est plus difficile, voir ce que l'on voit.",
+    "auteur": "Charles Péguy",
+    "theme": "réflexion"
+  },
+  {
+    "id": 295,
+    "citation": "Le cœur d'une mère est un abîme au fond duquel se trouve toujours un pardon.",
+    "auteur": "Honoré de Balzac",
+    "theme": "cœur"
+  },
+  {
+    "id": 296,
+    "citation": "On ne badine pas avec l'amour.",
+    "auteur": "Alfred de Musset",
+    "theme": "cœur"
+  },
+  {
+    "id": 297,
+    "citation": "Il est bien plus beau de savoir quelque chose de tout que de savoir tout d'une chose.",
+    "auteur": "Blaise Pascal",
+    "theme": "apprentissage"
+  },
+  {
+    "id": 298,
+    "citation": "À chaque fou sa marotte.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  },
+  {
+    "id": 299,
+    "citation": "La gourmandise est un vilain défaut.",
+    "auteur": "Proverbe",
+    "theme": "gastronomie"
+  },
+  {
+    "id": 300,
+    "citation": "Aux grands maux les grands remèdes.",
+    "auteur": "Proverbe",
+    "theme": "sagesse"
+  }
+]
