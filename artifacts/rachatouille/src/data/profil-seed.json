@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": {
+    "workingName": "Mon Français",
+    "currentLevel": "B2 conversationnel",
+    "targetLevel": "Progression vers C1 d’ici septembre 2027",
+    "targetContext": "Projet de vivre à Paris pendant environ un an à partir de septembre 2027",
+    "learningPhilosophy": "Apprendre grâce à des contenus authentiques et passionnants, comme ceux que je consommerais en anglais; éviter les exercices scolaires et les applications de drills.",
+    "interests": [
+      "business",
+      "entreprises",
+      "marques",
+      "marketing",
+      "comportement du consommateur",
+      "retail",
+      "luxe",
+      "médias",
+      "divertissement",
+      "technologie",
+      "IA",
+      "startups",
+      "innovation",
+      "psychologie",
+      "comportement humain",
+      "relations",
+      "développement personnel",
+      "histoire",
+      "journalisme d’investigation sans true crime",
+      "voyages",
+      "villes",
+      "culture",
+      "lifestyle",
+      "actualité mondiale concise et contextualisée"
+    ],
+    "contentPreferences": [
+      "récits avec un début, un milieu et une fin",
+      "documentaires",
+      "podcasts narratifs",
+      "journalisme",
+      "vidéos explicatives",
+      "contenu accessible mais stimulant",
+      "variété de sujets et de formats"
+    ],
+    "avoid": [
+      "true crime",
+      "entretiens très longs et décousus",
+      "contenu trop technique",
+      "cours de langue génériques",
+      "fiches d’exercices",
+      "Duolingo-style drills"
+    ],
+    "weeklyBaseline": {
+      "dailyImmersionMinutes": 20,
+      "dailyImmersionMinutesMax": 30,
+      "deepSessionMinutes": 60,
+      "weeklyCheckIn": "Sunday 19:00 America/Toronto"
+    },
+    "scheduleConstraints": [
+      "Marche de trajet d’environ 40 minutes, initialement du mardi au vendredi; bon créneau d’écoute.",
+      "Ne peut généralement pas écouter pendant le trajet retour, car elle marche avec une amie.",
+      "Va souvent à la salle : 30 minutes de musculation et 30 minutes de marche inclinée; écoute facultative.",
+      "Lit deux livres en anglais avant de dormir et ne souhaite pas remplacer cette habitude par des livres français pour le moment.",
+      "Les week-ends sont variables; tâches flexibles et déplaçables."
+    ],
+    "assessmentDimensions": [
+      "fluidité",
+      "grammaire",
+      "richesse et précision du vocabulaire",
+      "idiomaticité",
+      "prononciation et articulation lorsque l’évaluation est fiable",
+      "compréhension orale",
+      "nuance et registre"
+    ]
+  },
+  "preferences": {
+    "interfaceLanguage": "fr-FR",
+    "contentLanguage": "fr-FR",
+    "defaultTab": "today",
+    "planStyle": "essentiel_plus",
+    "noBacklog": true,
+    "localFirst": true
+  },
+  "examplePlanId": "mon-francais-week-1-example"
+}

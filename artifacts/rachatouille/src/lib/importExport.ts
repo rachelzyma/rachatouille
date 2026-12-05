@@ -1,0 +1,289 @@
+import { progressKey } from './daily';
+import { toDateKey } from './dates';
+import { anchorPlan } from './seed';
+import { BACKUP_KIND, SCHEMA_VERSION, type AppState, type BonusResource, type Plan } from './types';
+
+// ---------- Validation ----------
+
+export interface PlanPreview {
+  kind: 'plan';
+  plan: Plan;
+  title: string;
+  dayCount: number;
+  activityCount: number;
+  dateRangeLabel: string;
+  replacesExisting: boolean; // a plan with the same planId already exists
+  bonusCount: number; // new bonusResources that will join La Carte des Desserts
+}
+
+export interface BackupPreview {
+  kind: 'backup';
+  state: AppState;
+  exportedAt: string | null;
+  counts: BackupCounts;
+}
+
+export type ImportParseResult =
+  | { ok: true; preview: PlanPreview | BackupPreview }
+  | { ok: false; errors: string[] };
+
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+
+export function validatePlan(raw: unknown): string[] {
+  const errors: string[] = [];
+  if (!isObj(raw)) return ['Le fichier ne contient pas un objet JSON.'];
+  if (!isStr(raw.schemaVersion)) errors.push('Champ « schemaVersion » manquant.');
+  else if (!String(raw.schemaVersion).startsWith('1.'))
+    errors.push(`Version de schéma non prise en charge : ${String(raw.schemaVersion)} (attendu : 1.x).`);
+  if (!isStr(raw.planId)) errors.push('Champ « planId » manquant.');
+  if (!isStr(raw.title)) errors.push('Champ « title » manquant.');
+  if (!Array.isArray(raw.days) || raw.days.length === 0) {
+    errors.push('Le plan doit contenir au moins un jour (« days »).');
+    return errors;
+  }
+  const seenDays = new Set<string>();
+  const seenActs = new Set<string>();
+  raw.days.forEach((day: unknown, i: number) => {
+    const where = `Jour ${i + 1}`;
+    if (!isObj(day)) {
+      errors.push(`${where} : format invalide.`);
+      return;
+    }
+    if (!isStr(day.dayId)) errors.push(`${where} : « dayId » manquant.`);
+    else if (seenDays.has(day.dayId)) errors.push(`${where} : « dayId » en double (${day.dayId}).`);
+    else seenDays.add(day.dayId);
+    if (!isStr(day.label)) errors.push(`${where} : « label » manquant.`);
+    if (!Array.isArray(day.activities)) {
+      errors.push(`${where} : « activities » doit être une liste.`);
+      return;
+    }
+    day.activities.forEach((a: unknown, j: number) => {
+      const w = `${where}, activité ${j + 1}`;
+      if (!isObj(a)) {
+        errors.push(`${w} : format invalide.`);
+        return;
+      }
+      if (!isStr(a.activityId)) errors.push(`${w} : « activityId » manquant.`);
+      else if (seenActs.has(a.activityId)) errors.push(`${w} : « activityId » en double (${a.activityId}).`);
+      else seenActs.add(a.activityId);
+      if (!isStr(a.title)) errors.push(`${w} : « title » manquant.`);
+      if (!isStr(a.instructions)) errors.push(`${w} : « instructions » manquantes.`);
+      if (typeof a.estimatedMinutes !== 'number' || a.estimatedMinutes < 0)
+        errors.push(`${w} : « estimatedMinutes » doit être un nombre de minutes.`);
+      if (typeof a.isCore !== 'boolean') errors.push(`${w} : « isCore » doit être vrai ou faux.`);
+      if (!isObj(a.resource) || !isStr(a.resource.title)) errors.push(`${w} : « resource.title » manquant.`);
+    });
+  });
+  return errors;
+}
+
+export function isBackup(raw: unknown): boolean {
+  return isObj(raw) && raw.kind === BACKUP_KIND && isObj(raw.data);
+}
+
+function validateBackup(raw: Record<string, unknown>): string[] {
+  const errors: string[] = [];
+  const data = raw.data as Record<string, unknown>;
+  if (!isStr(raw.schemaVersion)) errors.push('Champ « schemaVersion » manquant dans la sauvegarde.');
+  if (!Array.isArray(data.plans)) errors.push('La sauvegarde ne contient pas de plans.');
+  else data.plans.forEach((p, i) => validatePlan(p).forEach((e) => errors.push(`Plan ${i + 1} — ${e}`)));
+  for (const key of ['vocab', 'interests', 'notes', 'bonus'] as const) {
+    if (data[key] !== undefined && !Array.isArray(data[key])) errors.push(`« ${key} » doit être une liste.`);
+  }
+  for (const key of ['progress', 'studyDays', 'reviews'] as const) {
+    if (data[key] !== undefined && !isObj(data[key])) errors.push(`« ${key} » doit être un objet.`);
+  }
+  if (Array.isArray(data.vocab))
+    data.vocab.forEach((v, i) => {
+      if (!isObj(v) || !isStr(v.term) || !isStr(v.id)) errors.push(`Mot ${i + 1} du Garde-Manger : « id » et « term » sont requis.`);
+    });
+  if (Array.isArray(data.bonus))
+    data.bonus.forEach((b, i) => {
+      if (!isObj(b) || !isStr(b.title) || !isStr(b.url)) errors.push(`Dessert ${i + 1} : « title » et « url » sont requis.`);
+    });
+  return errors;
+}
+
+/** Parse file text. Never mutates state — callers confirm, then apply. */
+export function parseImportFile(text: string, current: AppState): ImportParseResult {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { ok: false, errors: ['Ce fichier n’est pas un JSON valide. Vérifie qu’il n’a pas été tronqué ou modifié.'] };
+  }
+  if (isBackup(raw)) {
+    const r = raw as Record<string, unknown>;
+    const errors = validateBackup(r);
+    if (errors.length) return { ok: false, errors };
+    const state = normalizeState(r.data as Record<string, unknown>);
+    return {
+      ok: true,
+      preview: {
+        kind: 'backup',
+        state,
+        exportedAt: isStr(r.exportedAt) ? r.exportedAt : null,
+        counts: countRecords(state),
+      },
+    };
+  }
+  const errors = validatePlan(raw);
+  if (errors.length) return { ok: false, errors };
+  const plan = raw as Plan;
+  const activityCount = plan.days.reduce((n, d) => n + d.activities.length, 0);
+  const start = plan.dateRange?.startDate;
+  return {
+    ok: true,
+    preview: {
+      kind: 'plan',
+      plan,
+      title: plan.title,
+      dayCount: plan.days.length,
+      activityCount,
+      dateRangeLabel: start
+        ? `${start}${plan.dateRange?.endDate ? ` → ${plan.dateRange.endDate}` : ''}`
+        : 'Jours relatifs — commence aujourd’hui',
+      replacesExisting: current.plans.some((p) => p.planId === plan.planId),
+      bonusCount: mergePlanBonus(current.bonus, plan).length - current.bonus.length,
+    },
+  };
+}
+
+/**
+ * Apply a plan import. Same planId → the plan is replaced (no duplicate activities);
+ * progress for activities whose IDs still exist is kept. The imported plan becomes active.
+ */
+export function applyPlanImport(state: AppState, plan: Plan): AppState {
+  const existing = state.plans.find((p) => p.planId === plan.planId);
+  const startKey = existing?.dateRange?.startDate ?? toDateKey();
+  const anchored = anchorPlan(structuredClone(plan), startKey);
+  const plans = existing
+    ? state.plans.map((p) => (p.planId === plan.planId ? anchored : p))
+    : [...state.plans, anchored];
+  const validKeys = new Set(
+    anchored.days.flatMap((d) => d.activities.map((a) => progressKey(anchored.planId, a.activityId))),
+  );
+  const progress = Object.fromEntries(
+    Object.entries(state.progress).filter(
+      ([k]) => !k.startsWith(`${anchored.planId}::`) || validKeys.has(k),
+    ),
+  );
+  return { ...state, plans, progress, bonus: mergePlanBonus(state.bonus, plan), activePlanId: anchored.planId };
+}
+
+/**
+ * Optional `bonusResources` in a plan join La Carte des Desserts.
+ * Entries need a title and an http(s) URL; URLs already on the menu are not duplicated.
+ */
+function mergePlanBonus(bonus: BonusResource[], plan: Plan): BonusResource[] {
+  const extra = Array.isArray(plan.bonusResources) ? plan.bonusResources : [];
+  const seen = new Set(bonus.map((b) => b.url.trim().toLowerCase()));
+  const now = new Date().toISOString();
+  const added: BonusResource[] = [];
+  extra.forEach((raw, i) => {
+    if (!isObj(raw) || !isStr(raw.title) || !isStr(raw.url) || !/^https?:\/\//i.test(raw.url)) return;
+    const key = raw.url.trim().toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    added.push({
+      id: `${plan.planId}-bonus-${i + 1}`,
+      title: raw.title.trim(),
+      url: raw.url.trim(),
+      publisher: isStr(raw.publisher) ? raw.publisher : undefined,
+      description: isStr(raw.description) ? raw.description : undefined,
+      topic: isStr(raw.topic) ? raw.topic : plan.theme ?? 'Divers',
+      format: isStr(raw.format) ? raw.format.toLowerCase() : 'podcast',
+      estimatedMinutes: typeof raw.estimatedMinutes === 'number' ? raw.estimatedMinutes : undefined,
+      addedAt: now,
+    });
+  });
+  return added.length ? [...bonus, ...added] : bonus;
+}
+
+/** Fill in any missing collections (older saves / backups) without dropping unknown fields. */
+export function normalizeState(data: Record<string, unknown>): AppState {
+  return {
+    ...data,
+    schemaVersion: isStr(data.schemaVersion) ? data.schemaVersion : SCHEMA_VERSION,
+    profile: isObj(data.profile) ? data.profile : {},
+    preferences: isObj(data.preferences) ? data.preferences : {},
+    plans: (data.plans as Plan[]) ?? [],
+    activePlanId: isStr(data.activePlanId) ? data.activePlanId : ((data.plans as Plan[])?.[0]?.planId ?? null),
+    progress: (data.progress as AppState['progress']) ?? {},
+    studyDays: (data.studyDays as AppState['studyDays']) ?? {},
+    vocab: (data.vocab as AppState['vocab']) ?? [],
+    interests: (data.interests as AppState['interests']) ?? [],
+    notes: (data.notes as AppState['notes']) ?? [],
+    bonus: (data.bonus as AppState['bonus']) ?? [],
+    reviews: isObj(data.reviews) ? (data.reviews as AppState['reviews']) : {},
+    settings: isObj(data.settings)
+      ? (data.settings as unknown as AppState['settings'])
+      : { createdAt: new Date().toISOString() },
+  };
+}
+
+// ---------- Export ----------
+
+export interface BackupCounts {
+  plans: number;
+  activities: number;
+  progress: number;
+  feedback: number;
+  vocab: number;
+  interests: number;
+  notes: number;
+  bonus: number;
+  studyDays: number;
+  reviews: number;
+}
+
+export function countRecords(state: AppState): BackupCounts {
+  return {
+    plans: state.plans.length,
+    activities: state.plans.reduce((n, p) => n + p.days.reduce((m, d) => m + d.activities.length, 0), 0),
+    progress: Object.keys(state.progress).length,
+    feedback: Object.values(state.progress).filter((p) => p.feedback).length,
+    vocab: state.vocab.length,
+    interests: state.interests.length,
+    notes: state.notes.length,
+    bonus: state.bonus.length,
+    studyDays: Object.keys(state.studyDays).length,
+    reviews: Object.keys(state.reviews ?? {}).length,
+  };
+}
+
+export function buildBackup(state: AppState) {
+  return {
+    kind: BACKUP_KIND,
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    app: 'Rachatouille (Mon Français)',
+    data: state,
+  };
+}
+
+export function downloadFile(filename: string, content: string, mime = 'application/json') {
+  const blob = new Blob([content], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function exportBackupFile(state: AppState) {
+  downloadFile(`rachatouille-sauvegarde-${toDateKey()}.json`, JSON.stringify(buildBackup(state), null, 2));
+}
+
+export function exportPlanFile(plan: Plan) {
+  downloadFile(`rachatouille-plan-${plan.planId}.json`, JSON.stringify(plan, null, 2));
+}
+
+// ---------- Markdown summary for ChatGPT ----------
+// Lives in markdown.ts; re-exported here so existing imports keep working.
+export { buildMarkdownSummary } from './markdown';

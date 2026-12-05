@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0.0",
+  "planId": "mon-francais-week-1-example",
+  "title": "Semaine 1 — La technologie transforme-t-elle nos villes et nos vies ?",
+  "language": "fr-FR",
+  "level": "B2 conversationnel, progression vers C1",
+  "dateRange": {
+    "startDate": null,
+    "endDate": null,
+    "dateMode": "relative"
+  },
+  "estimatedDailyMinutes": "20–30",
+  "deepSessionMinutes": 60,
+  "theme": "La technologie transforme-t-elle nos villes et nos vies ?",
+  "learningObjectives": [
+    "Comprendre des récits et des décryptages authentiques en français.",
+    "Développer le vocabulaire de la technologie, des territoires et des enjeux économiques.",
+    "Exprimer une opinion nuancée et relier plusieurs sources.",
+    "Réutiliser activement des expressions naturelles à l’oral."
+  ],
+  "days": [
+    {
+      "dayId": "day-1",
+      "label": "Jour 1",
+      "activities": [
+        {
+          "activityId": "day-1-core",
+          "type": "listening",
+          "title": "Une histoire locale, un enjeu mondial",
+          "isCore": true,
+          "estimatedMinutes": 30,
+          "resource": {
+            "title": "Le méga datacenter — Les Pieds sur terre, France Culture",
+            "publisher": "France Culture",
+            "url": "https://podcasts.apple.com/ca/podcast/les-pieds-sur-terre/id160879442",
+            "language": "fr-FR",
+            "availabilityNote": "La page du podcast présente les épisodes récents; recherche le titre exact « Le méga datacenter » si l’épisode n’est plus en tête de liste."
+          },
+          "instructions": "Écoute le reportage une première fois sans pause. Résume l’histoire à voix haute en cinq phrases, puis note trois expressions que tu aimerais réutiliser.",
+          "reflectionPrompt": "Comment trouver un équilibre entre développement économique, progrès technologique et intérêt des habitants ?",
+          "optionalExtensions": [
+            "Réécoute cinq minutes d’un passage difficile."
+          ],
+          "skillFocus": [
+            "compréhension orale",
+            "récit",
+            "vocabulaire"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "dayId": "day-2",
+      "label": "Jour 2",
+      "activities": [
+        {
+          "activityId": "day-2-core",
+          "type": "video",
+          "title": "Shanghai, vitrine et vulnérabilité",
+          "isCore": true,
+          "estimatedMinutes": 25,
+          "resource": {
+            "title": "Shanghai : la vitrine d’une Chine puissante — Le Dessous des cartes, ARTE",
+            "publisher": "ARTE",
+            "url": "https://www.arte.tv/fr/videos/133177-003-A/le-dessous-des-cartes/",
+            "language": "fr-FR",
+            "availabilityNote": "Durée indiquée par ARTE : 12 minutes."
+          },
+          "instructions": "Regarde la vidéo sans sous-titres si possible. Explique pourquoi Shanghai est stratégique pour la Chine et quelles fragilités sont mises en évidence. Note quatre expressions utiles.",
+          "reflectionPrompt": "Distingue les faits présentés, l’explication proposée et ton interprétation.",
+          "optionalExtensions": [
+            "Regarde une deuxième fois avec les sous-titres français si disponibles."
+          ],
+          "skillFocus": [
+            "compréhension audiovisuelle",
+            "lexique",
+            "synthèse"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "dayId": "day-3",
+      "label": "Jour 3",
+      "activities": [
+        {
+          "activityId": "day-3-core",
+          "type": "listening",
+          "title": "Écoute active et expressions naturelles",
+          "isCore": true,
+          "estimatedMinutes": 20,
+          "resource": {
+            "title": "Réécoute : Le méga datacenter — Les Pieds sur terre",
+            "publisher": "ChatGPT / Mon Français",
+            "url": "https://podcasts.apple.com/ca/podcast/les-pieds-sur-terre/id160879442",
+            "language": "fr-FR",
+            "availabilityNote": "Même page de podcast; recherche le titre exact de l’épisode."
+          },
+          "instructions": "Choisis un passage de trois à cinq minutes. Réécoute-le deux fois, note trois expressions exactes et crée une phrase personnelle pour chacune. Raconte ensuite le passage en 60 secondes.",
+          "reflectionPrompt": "Quelles formulations pourrais-tu réutiliser au travail ou entre amis ?",
+          "optionalExtensions": [
+            "Transcris une phrase difficile et observe sa structure."
+          ],
+          "skillFocus": [
+            "précision lexicale",
+            "expression orale",
+            "syntaxe"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "dayId": "day-4",
+      "label": "Jour 4",
+      "activities": [
+        {
+          "activityId": "day-4-core",
+          "type": "video",
+          "title": "La dépendance technologique de l’Europe",
+          "isCore": true,
+          "estimatedMinutes": 25,
+          "resource": {
+            "title": "L’Europe et les États-Unis : quelle dépendance ? — Le Dessous des cartes, ARTE",
+            "publisher": "ARTE",
+            "url": "https://www.arte.tv/fr/videos/133177-001-A/le-dessous-des-cartes/",
+            "language": "fr-FR",
+            "availabilityNote": "Durée indiquée par ARTE : 13 minutes."
+          },
+          "instructions": "Regarde le reportage. Note deux exemples marquants et explique avec tes propres mots ce que signifie la souveraineté numérique. Formule une opinion nuancée.",
+          "reflectionPrompt": "L’Europe devrait-elle chercher à devenir plus indépendante technologiquement ?",
+          "optionalExtensions": [
+            "Compare ce reportage à celui sur Shanghai."
+          ],
+          "skillFocus": [
+            "compréhension",
+            "argumentation",
+            "nuance"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "dayId": "day-5",
+      "label": "Jour 5",
+      "activities": [
+        {
+          "activityId": "day-5-core",
+          "type": "speaking",
+          "title": "Conversation : technologie, progrès et société",
+          "isCore": true,
+          "estimatedMinutes": 30,
+          "resource": {
+            "title": "Conversation guidée avec ChatGPT",
+            "publisher": "ChatGPT / Mon Français",
+            "url": "",
+            "language": "fr-FR",
+            "availabilityNote": "Utiliser le prompt complet dans le plan Markdown."
+          },
+          "instructions": "Avoir une conversation naturelle d’environ 20 minutes sur la place des grandes infrastructures technologiques. Demande des questions ouvertes, des relances et un retour ciblé à la fin; ne pas interrompre constamment pour corriger.",
+          "reflectionPrompt": "Les grandes infrastructures profitent-elles toujours aux populations locales ?",
+          "optionalExtensions": [
+            "Demande à ChatGPT de défendre une position opposée à la tienne."
+          ],
+          "skillFocus": [
+            "fluidité",
+            "grammaire",
+            "idiomaticité",
+            "nuance"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "dayId": "day-6",
+      "label": "Jour 6",
+      "activities": [
+        {
+          "activityId": "day-6-core",
+          "type": "deep-session",
+          "title": "Séance approfondie : construire une opinion",
+          "isCore": true,
+          "estimatedMinutes": 60,
+          "resource": {
+            "title": "Synthèse des deux reportages et prise de position",
+            "publisher": "ChatGPT / Mon Français",
+            "url": "",
+            "language": "fr-FR",
+            "availabilityNote": "Séance hebdomadaire approfondie d’environ 60 minutes."
+          },
+          "instructions": "Réactive tes souvenirs (10 min), revois les passages clés (15 min), prépare une synthèse orale de deux minutes (20 min), puis enregistre-toi ou rédige 180 à 220 mots (10 min) et demande un retour ciblé (5 min).",
+          "reflectionPrompt": "Les grandes infrastructures technologiques sont-elles avant tout une opportunité économique ou une source de dépendance et de tensions ?",
+          "optionalExtensions": [
+            "Réutilise au moins trois expressions sauvegardées cette semaine."
+          ],
+          "skillFocus": [
+            "synthèse",
+            "production orale",
+            "argumentation",
+            "précision"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "dayId": "day-7",
+      "label": "Jour 7",
+      "activities": [
+        {
+          "activityId": "day-7-core",
+          "type": "reflection",
+          "title": "Bilan léger et préparation de la suite",
+          "isCore": true,
+          "estimatedMinutes": 15,
+          "resource": {
+            "title": "Bilan hebdomadaire",
+            "publisher": "ChatGPT / Mon Français",
+            "url": "",
+            "language": "fr-FR",
+            "availabilityNote": "Bilan léger; aucune activité manquée ne devient un devoir en retard."
+          },
+          "instructions": "Réponds aux six questions du bilan dans l’application ou pendant le check-in : activité préférée, difficulté, trois expressions, occasions de parler, sujet souhaité et contraintes de la semaine prochaine.",
+          "reflectionPrompt": "Qu’est-ce qui t’a donné envie de revenir au français ?",
+          "optionalExtensions": [
+            "Choisis un bonus si tu as encore envie de regarder ou écouter quelque chose."
+          ],
+          "skillFocus": [
+            "autoévaluation",
+            "autonomie"
+          ],
+          "status": "not_started"
+        }
+      ]
+    }
+  ]
+}
