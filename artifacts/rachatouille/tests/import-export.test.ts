@@ -119,7 +119,7 @@ test('weekly vocabItems add new expressions and update matching terms without lo
   const parsed = parseImportFile(JSON.stringify(plan), state);
   assert.equal(parsed.ok, true);
   if (!parsed.ok || parsed.preview.kind !== 'plan') throw new Error('expected plan preview');
-  assert.equal(parsed.preview.vocabCount, 3);
+  assert.equal(parsed.preview.vocabCount, 2, 'preview counts unique terms only');
   const once = applyPlanImport(state, parsed.preview.plan);
   assert.equal(once.vocab.length, base.vocab.length + 1);
   const refreshed = once.vocab.find((v) => v.id === existing.id);
