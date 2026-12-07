@@ -2,7 +2,7 @@ import { progressKey } from './daily';
 import { nextMonday, toDateKey } from './dates';
 import { anchorPlan } from './seed';
 import { normalizeAssessment, upsertAssessment } from './assessments';
-import { BACKUP_KIND, SCHEMA_VERSION, type AppState, type BonusResource, type Plan, type VocabItem } from './types';
+import { BACKUP_KIND, SCHEMA_VERSION, type AppState, type BonusResource, type Plan, type PlanVocabItem, type VocabItem } from './types';
 
 // ---------- Validation ----------
 
@@ -211,16 +211,16 @@ export function applyPlanImport(state: AppState, plan: Plan, startDate?: string)
  * Terms are matched case-insensitively after whitespace normalization. Existing ids,
  * creation dates and learner mastery statuses are preserved; supplied learning content is refreshed.
  */
-function collectPlanVocab(plan: Plan): Array<Record<string, unknown>> {
-  const extra = Array.isArray(plan.vocabItems) ? plan.vocabItems.filter(isObj) : [];
+function collectPlanVocab(plan: Plan): PlanVocabItem[] {
+  const extra: PlanVocabItem[] = [...(Array.isArray(plan.vocabItems) ? plan.vocabItems : [])];
   for (const day of plan.days) {
-    if (isObj(day.motDuJour)) extra.push(day.motDuJour);
-    if (isObj(day.expressionDuJour)) extra.push(day.expressionDuJour);
+    if (day.motDuJour) extra.push(day.motDuJour);
+    if (day.expressionDuJour) extra.push(day.expressionDuJour);
   }
   const seen = new Set<string>();
   return extra.filter((v) => {
     if (!isStr(v.term)) return false;
-    const key = v.term.trim().replace(/\\s+/g, ' ').toLocaleLowerCase('fr-FR');
+    const key = v.term.trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr-FR');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -231,11 +231,11 @@ function mergePlanVocab(vocab: VocabItem[], plan: Plan): VocabItem[] {
   const extra = collectPlanVocab(plan);
   const result = [...vocab];
   const now = new Date().toISOString();
-  const keyOf = (term: string) => term.trim().replace(/\\s+/g, ' ').toLocaleLowerCase('fr-FR');
+  const keyOf = (term: string) => term.trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr-FR');
   const seen = new Set<string>();
   extra.forEach((raw, i) => {
     if (!isObj(raw) || !isStr(raw.term)) return;
-    const term = raw.term.trim().replace(/\\s+/g, ' ');
+    const term = raw.term.trim().replace(/\s+/g, ' ');
     const key = keyOf(term);
     if (seen.has(key)) return;
     seen.add(key);
