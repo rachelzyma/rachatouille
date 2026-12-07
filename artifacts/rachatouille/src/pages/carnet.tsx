@@ -340,9 +340,9 @@ function Donnees() {
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
       {row(<FileUp size={20} />, 'Importer un plan JSON', 'Nouveau plan de la semaine, ou une sauvegarde', () => fileRef.current?.click(), 'button-import')}
+      {row(<Download size={20} />, 'Exporter le suivi de cette semaine', plan ? 'Avancement, temps passé, retours, bilan et apprentissages de la semaine' : 'Aucun plan actif', () => plan && exportWeeklyRecordFile(state, plan), 'button-export-weekly', !plan)}
       {row(<Download size={20} />, 'Sauvegarde complète (tout mon historique)', backupAge, backupNow, 'button-export-backup')}
-      {row(<Download size={20} />, 'Exporter le suivi de cette semaine', plan ? 'Activités, retours, bilan et nouveaux mots de ce plan' : 'Aucun plan actif', () => plan && exportWeeklyRecordFile(state, plan), 'button-export-weekly', !plan)}
-      {row(<Download size={20} />, 'Exporter le plan JSON', plan ? plan.title : 'Aucun plan actif', () => plan && exportPlanFile(plan), 'button-export-plan', !plan)}
+      {row(<Download size={20} />, 'Exporter le plan JSON', plan ? 'Le programme et les activités prévus — sans ton avancement' : 'Aucun plan actif', () => plan && exportPlanFile(plan), 'button-export-plan', !plan)}
       <div className="pt-2"><Eyebrow>Le dimanche soir</Eyebrow></div>
       {row(<NotebookPen size={20} />, 'Mon bilan de la semaine', plan ? (reviewCount ? `${reviewCount}/${REVIEW_QUESTIONS.length} réponses · à compléter quand tu veux` : 'Quelques questions pour préparer la suite') : 'Aucun plan actif', () => setBilanOpen(true), 'button-open-bilan', !plan)}
       {row(<Copy size={20} />, 'Bilan pour ChatGPT', 'Tout ce qu’il faut pour le plan suivant, en Markdown', () => setMdOpen(true), 'button-summary')}
