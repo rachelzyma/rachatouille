@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'wouter';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { IconBeret, IconChaise, IconEiffel, IconMacaron } from './illustrations';
 
@@ -11,7 +12,7 @@ const TABS = [
 
 export default function TabBar() {
   const [loc] = useLocation();
-  return (
+  return createPortal(
     <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(env(safe-area-inset-bottom),10px)]">
       <div className="flex w-full max-w-lg items-stretch justify-between rounded-[26px] border border-[hsl(30_35%_84%)] bg-[hsl(40_70%_98%/0.88)] p-1.5 shadow-[0_12px_30px_-14px_hsl(268_30%_25%/0.45)] backdrop-blur-md">
         {TABS.map(({ href, label, short, Icon, id }) => {
@@ -33,6 +34,7 @@ export default function TabBar() {
           );
         })}
       </div>
-    </nav>
+    </nav>,
+    document.body,
   );
 }
