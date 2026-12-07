@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useAppState, actions } from '@/lib/store';
-import { croissantStreak, quoteOfTheDay, streakLabel, wordOfTheDay } from '@/lib/daily';
+import { activePlan, croissantStreak, quoteOfTheDay, resolvePlanDays, streakLabel, wordOfTheDay } from '@/lib/daily';
 import { formatLongFr, toDateKey } from '@/lib/dates';
 import { Bouquet, Croissant, Flower } from './illustrations';
 
@@ -27,7 +27,10 @@ export default function Welcome() {
   const { state } = useAppState();
   const today = toDateKey();
   const q = quoteOfTheDay(today);
-  const w = wordOfTheDay(state.vocab, today);
+  const plan = activePlan(state);
+  const todayPlanDay = plan ? resolvePlanDays(plan).find((d) => d.date === today)?.day : undefined;
+  const w = todayPlanDay?.motDuJour ?? wordOfTheDay(state.vocab, today);
+  const expression = todayPlanDay?.expressionDuJour;
   const streak = croissantStreak(state, today);
   const proceed = () => actions.markWelcomeSeen();
   const item = (d: number) => ({
@@ -74,7 +77,7 @@ export default function Welcome() {
         </motion.figure>
 
         <motion.div {...item(0.38)} className="mt-4 rounded-[26px] bg-[hsl(248_50%_88%/0.9)] p-6 text-[hsl(262_30%_22%)] shadow-[0_10px_30px_-14px_hsl(262_30%_30%/0.35)]">
-          <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(268_32%_42%)]">Le mot du jour · du Garde-Manger</div>
+          <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(268_32%_42%)]">{todayPlanDay?.motDuJour ? 'Le mot du jour' : 'Le mot du jour · du Garde-Manger'}</div>
           {w ? (
             <>
               <div className="mt-2 font-display text-[28px] leading-tight" data-testid="text-word">{w.term}</div>
@@ -85,6 +88,15 @@ export default function Welcome() {
             <p className="mt-2 text-[16px] italic opacity-85">Ton Garde-Manger est vide — garde un mot dans Mon Carnet et il reviendra te voir ici.</p>
           )}
         </motion.div>
+
+        {expression && (
+          <motion.div {...item(0.45)} className="mt-4 rounded-[26px] bg-[hsl(160_46%_89%/0.9)] p-6 text-[hsl(160_39%_22%)] shadow-[0_10px_30px_-14px_hsl(160_30%_30%/0.3)]">
+            <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(160_39%_34%)]">L’expression du jour</div>
+            <div className="mt-2 font-display text-[25px] leading-tight" data-testid="text-expression">{expression.term}</div>
+            {expression.meaning && <p className="mt-1 text-[16px] opacity-90">{expression.meaning}</p>}
+            {expression.example && <p className="mt-2 text-[15px] italic opacity-75">« {expression.example} »</p>}
+          </motion.div>
+        )}
 
         <motion.div {...item(0.5)} className="mt-4 rounded-[26px] bg-[hsl(48_95%_88%/0.8)] p-5 text-center">
           <CroissantRow count={streak.count} />

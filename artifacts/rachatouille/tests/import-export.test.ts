@@ -106,6 +106,54 @@ test('unknown fields are preserved through import and export', () => {
   assert.equal(back.data.plans[0].futureField, 'à garder');
 });
 
+test('weekly vocabItems add new expressions and update matching terms without losing learner status', () => {
+  const base = createInitialState();
+  const existing = { ...base.vocab[0], status: 'maitrise' as const, meaning: 'Mon ancien sens' };
+  const plan = JSON.parse(fixture) as Plan;
+  plan.vocabItems = [
+    { term: existing.term.toUpperCase(), meaning: 'Sens actualisé', example: 'Un exemple.', kind: 'expression' },
+    { term: 'mettre les bouchées doubles', meaning: 'Accélérer ses efforts.', kind: 'expression' },
+    { term: 'mettre   les bouchées doubles', meaning: 'Doublon à ignorer.' },
+  ];
+  const state = { ...base, vocab: [existing] };
+  const parsed = parseImportFile(JSON.stringify(plan), state);
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok || parsed.preview.kind !== 'plan') throw new Error('expected plan preview');
+  assert.equal(parsed.preview.vocabCount, 2, 'preview counts unique terms only');
+  const once = applyPlanImport(state, parsed.preview.plan);
+  assert.equal(once.vocab.length, base.vocab.length + 1);
+  const refreshed = once.vocab.find((v) => v.id === existing.id);
+  assert.equal(refreshed?.meaning, 'Sens actualisé');
+  assert.equal(refreshed?.status, 'maitrise');
+  assert.equal(refreshed?.createdAt, existing.createdAt);
+  assert.ok(once.vocab.some((v) => v.term === 'mettre les bouchées doubles' && v.status === 'a_pratiquer'));
+  const twice = applyPlanImport(once, parsed.preview.plan);
+  assert.equal(twice.vocab.length, once.vocab.length, 're-import does not duplicate vocabulary');
+  assert.equal(twice.vocab.find((v) => v.id === existing.id)?.status, 'maitrise');
+});
+
+test('daily mot and expression are imported into the Garde-Manger', () => {
+  const plan = JSON.parse(fixture) as Plan;
+  plan.days[0].motDuJour = { term: 'un mot précis', meaning: 'Un sens précis.', kind: 'mot' };
+  plan.days[0].expressionDuJour = { term: 'tirer son épingle du jeu', meaning: 'Réussir à se distinguer.', kind: 'expression' };
+  const parsed = parseImportFile(JSON.stringify(plan), createInitialState());
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok || parsed.preview.kind !== 'plan') throw new Error('expected plan preview');
+  assert.equal(parsed.preview.vocabCount, 2);
+  const imported = applyPlanImport(createInitialState(), parsed.preview.plan);
+  assert.ok(imported.vocab.some((v) => v.term === 'un mot précis'));
+  assert.ok(imported.vocab.some((v) => v.term === 'tirer son épingle du jeu'));
+  assert.equal(imported.plans[0].days[0].motDuJour?.term, 'un mot précis');
+  assert.equal(imported.plans[0].days[0].expressionDuJour?.term, 'tirer son épingle du jeu');
+});
+
+test('invalid vocabItems are rejected during weekly plan validation', () => {
+  const plan = JSON.parse(fixture);
+  plan.vocabItems = [{ meaning: 'Missing term' }];
+  const parsed = parseImportFile(JSON.stringify(plan), createInitialState());
+  assert.equal(parsed.ok, false);
+});
+
 test('quote of the day is stable per date and rotates through the full list', () => {
   const today = toDateKey();
   assert.equal(quoteOfTheDay(today).id, quoteOfTheDay(today).id);

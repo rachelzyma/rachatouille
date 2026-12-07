@@ -22,6 +22,16 @@ Reference fixture: `src/data/plan-semaine-1.json`.
   "deepSessionMinutes": 60,
   "theme": "…",
   "learningObjectives": ["…"],
+  "vocabItems": [                      // optional: imported automatically into the Garde-Manger
+    {
+      "term": "mettre les bouchées doubles", // required
+      "meaning": "Accélérer ses efforts, travailler plus intensément.",
+      "example": "Avant son départ à Paris, elle met les bouchées doubles en français.",
+      "source": "Histoire d'entreprises — épisode Google",
+      "notes": "À réutiliser à l'oral.",
+      "kind": "expression"             // mot | expression | tournure | phrase
+    }
+  ],
   "learnerSnapshot": {                 // optional but asked for every week: ChatGPT's qualitative point on speaking
     "date": "2026-12-06",              // optional, defaults to the import day
     "source": "chatgpt",               // "chatgpt" | "diagnostic"
@@ -37,6 +47,18 @@ Reference fixture: `src/data/plan-semaine-1.json`.
       "dayId": "day-1",                // required, unique in the plan
       "label": "Jour 1",               // required
       "date": null,                    // optional explicit date; otherwise startDate + index
+      "motDuJour": {                    // optional: curated for this specific day
+        "term": "un mot précis",
+        "meaning": "Son sens en contexte.",
+        "example": "Une phrase naturelle.",
+        "kind": "mot"
+      },
+      "expressionDuJour": {             // optional: curated expression for this specific day
+        "term": "tirer son épingle du jeu",
+        "meaning": "Réussir à se distinguer dans une situation difficile.",
+        "example": "Malgré les difficultés, elle a su tirer son épingle du jeu.",
+        "kind": "expression"
+      },
       "activities": [
         {
           "activityId": "w2-day-1-core", // required, unique in the plan, stable across re-imports
@@ -62,6 +84,10 @@ Reference fixture: `src/data/plan-semaine-1.json`.
   ]
 }
 ```
+
+### vocabItems → Garde-Manger
+
+On import, each item with a non-empty `term` in `vocabItems`, or in a day's `motDuJour` / `expressionDuJour`, is added to the Garde-Manger with status `a_pratiquer`. Terms are matched case-insensitively after whitespace normalization. If a term already exists, its id, creation date and learner status (`a_pratiquer`, `utilise` or `maitrise`) are preserved while the supplied meaning, example, source, notes and kind are refreshed. Duplicate terms inside one plan are imported only once. Re-importing a plan is safe: it does not create duplicate vocabulary entries. The import preview displays the number of unique vocabulary entries in the plan. On the welcome screen, the app shows the active plan day's custom `motDuJour` and `expressionDuJour`; if no custom mot is supplied, it falls back to the existing Garde-Manger rotation. The expression card appears only when the active day has a custom expression.
 
 ### learnerSnapshot → assessments
 
