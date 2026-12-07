@@ -35,6 +35,8 @@ export interface PlanDay {
   dayId: string;
   label: string;
   date?: string | null;
+  motDuJour?: PlanVocabItem; // curated daily word, shown on the welcome screen
+  expressionDuJour?: PlanVocabItem; // curated daily expression, shown on the welcome screen
   activities: PlanActivity[];
   [key: string]: unknown;
 }
