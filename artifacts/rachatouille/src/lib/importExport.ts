@@ -50,18 +50,19 @@ export function validatePlan(raw: unknown): string[] {
     errors.push('Le plan doit contenir au moins un jour (« days »).');
     return errors;
   }
+  const validateVocabItem = (v: unknown, label: string) => {
+    if (!isObj(v) || !isStr(v.term)) errors.push(`${label} : « term » est requis.`);
+    else {
+      for (const key of ['meaning', 'example', 'source', 'notes'] as const) {
+        if (v[key] !== undefined && typeof v[key] !== 'string') errors.push(`${label} : « ${key} » doit être un texte.`);
+      }
+      if (v.kind !== undefined && !['mot', 'expression', 'tournure', 'phrase'].includes(String(v.kind)))
+        errors.push(`${label} : « kind » doit être mot, expression, tournure ou phrase.`);
+    }
+  };
   if (raw.vocabItems !== undefined) {
     if (!Array.isArray(raw.vocabItems)) errors.push('« vocabItems » doit être une liste.');
-    else raw.vocabItems.forEach((v: unknown, i: number) => {
-      if (!isObj(v) || !isStr(v.term)) errors.push(`Expression ${i + 1} du Garde-Manger : « term » est requis.`);
-      else {
-        for (const key of ['meaning', 'example', 'source', 'notes'] as const) {
-          if (v[key] !== undefined && typeof v[key] !== 'string') errors.push(`Expression ${i + 1} : « ${key} » doit être un texte.`);
-        }
-        if (v.kind !== undefined && !['mot', 'expression', 'tournure', 'phrase'].includes(String(v.kind)))
-          errors.push(`Expression ${i + 1} : « kind » doit être mot, expression, tournure ou phrase.`);
-      }
-    });
+    else raw.vocabItems.forEach((v: unknown, i: number) => validateVocabItem(v, `Expression ${i + 1} du Garde-Manger`));
   }
   const seenDays = new Set<string>();
   const seenActs = new Set<string>();
@@ -74,6 +75,8 @@ export function validatePlan(raw: unknown): string[] {
     if (!isStr(day.dayId)) errors.push(`${where} : « dayId » manquant.`);
     else if (seenDays.has(day.dayId)) errors.push(`${where} : « dayId » en double (${day.dayId}).`);
     else seenDays.add(day.dayId);
+    if (day.motDuJour !== undefined) validateVocabItem(day.motDuJour, `${where} — mot du jour`);
+    if (day.expressionDuJour !== undefined) validateVocabItem(day.expressionDuJour, `${where} — expression du jour`);
     if (!isStr(day.label)) errors.push(`${where} : « label » manquant.`);
     if (!Array.isArray(day.activities)) {
       errors.push(`${where} : « activities » doit être une liste.`);
@@ -171,7 +174,7 @@ export function parseImportFile(text: string, current: AppState): ImportParseRes
       suggestedStart: existing?.dateRange?.startDate ?? nextMonday(toDateKey()),
       hasSnapshot: !!normalizeAssessment(plan.learnerSnapshot, { id: 'x', date: toDateKey() }),
       bonusCount: mergePlanBonus(current.bonus, plan).length - current.bonus.length,
-      vocabCount: Array.isArray(plan.vocabItems) ? plan.vocabItems.filter((v) => isObj(v) && isStr(v.term)).length : 0,
+      vocabCount: collectPlanVocab(plan).length,
     },
   };
 }
@@ -208,8 +211,24 @@ export function applyPlanImport(state: AppState, plan: Plan, startDate?: string)
  * Terms are matched case-insensitively after whitespace normalization. Existing ids,
  * creation dates and learner mastery statuses are preserved; supplied learning content is refreshed.
  */
+function collectPlanVocab(plan: Plan): Array<Record<string, unknown>> {
+  const extra = Array.isArray(plan.vocabItems) ? plan.vocabItems.filter(isObj) : [];
+  for (const day of plan.days) {
+    if (isObj(day.motDuJour)) extra.push(day.motDuJour);
+    if (isObj(day.expressionDuJour)) extra.push(day.expressionDuJour);
+  }
+  const seen = new Set<string>();
+  return extra.filter((v) => {
+    if (!isStr(v.term)) return false;
+    const key = v.term.trim().replace(/\\s+/g, ' ').toLocaleLowerCase('fr-FR');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 function mergePlanVocab(vocab: VocabItem[], plan: Plan): VocabItem[] {
-  const extra = Array.isArray(plan.vocabItems) ? plan.vocabItems : [];
+  const extra = collectPlanVocab(plan);
   const result = [...vocab];
   const now = new Date().toISOString();
   const keyOf = (term: string) => term.trim().replace(/\\s+/g, ' ').toLocaleLowerCase('fr-FR');
