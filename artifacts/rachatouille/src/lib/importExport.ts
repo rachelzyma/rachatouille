@@ -2,7 +2,7 @@ import { progressKey } from './daily';
 import { nextMonday, toDateKey } from './dates';
 import { anchorPlan } from './seed';
 import { normalizeAssessment, upsertAssessment } from './assessments';
-import { BACKUP_KIND, SCHEMA_VERSION, type AppState, type BonusResource, type Plan } from './types';
+import { BACKUP_KIND, SCHEMA_VERSION, type AppState, type BonusResource, type Plan, type VocabItem } from './types';
 
 // ---------- Validation ----------
 
@@ -20,6 +20,7 @@ export interface PlanPreview {
   suggestedStart: string;
   hasSnapshot: boolean; // a usable learnerSnapshot will be saved to the assessments
   bonusCount: number; // new bonusResources that will join La Carte des Desserts
+  vocabCount: number; // valid vocabItems to add or refresh in the Garde-Manger
 }
 
 export interface BackupPreview {
@@ -48,6 +49,19 @@ export function validatePlan(raw: unknown): string[] {
   if (!Array.isArray(raw.days) || raw.days.length === 0) {
     errors.push('Le plan doit contenir au moins un jour (« days »).');
     return errors;
+  }
+  if (raw.vocabItems !== undefined) {
+    if (!Array.isArray(raw.vocabItems)) errors.push('« vocabItems » doit être une liste.');
+    else raw.vocabItems.forEach((v: unknown, i: number) => {
+      if (!isObj(v) || !isStr(v.term)) errors.push(`Expression ${i + 1} du Garde-Manger : « term » est requis.`);
+      else {
+        for (const key of ['meaning', 'example', 'source', 'notes'] as const) {
+          if (v[key] !== undefined && typeof v[key] !== 'string') errors.push(`Expression ${i + 1} : « ${key} » doit être un texte.`);
+        }
+        if (v.kind !== undefined && !['mot', 'expression', 'tournure', 'phrase'].includes(String(v.kind)))
+          errors.push(`Expression ${i + 1} : « kind » doit être mot, expression, tournure ou phrase.`);
+      }
+    });
   }
   const seenDays = new Set<string>();
   const seenActs = new Set<string>();
@@ -157,6 +171,7 @@ export function parseImportFile(text: string, current: AppState): ImportParseRes
       suggestedStart: existing?.dateRange?.startDate ?? nextMonday(toDateKey()),
       hasSnapshot: !!normalizeAssessment(plan.learnerSnapshot, { id: 'x', date: toDateKey() }),
       bonusCount: mergePlanBonus(current.bonus, plan).length - current.bonus.length,
+      vocabCount: Array.isArray(plan.vocabItems) ? plan.vocabItems.filter((v) => isObj(v) && isStr(v.term)).length : 0,
     },
   };
 }
@@ -184,7 +199,44 @@ export function applyPlanImport(state: AppState, plan: Plan, startDate?: string)
   // learnerSnapshot → assessment history (one per plan: re-importing replaces it).
   const snap = normalizeAssessment(plan.learnerSnapshot, { id: `${anchored.planId}-snapshot`, date: toDateKey(), planId: anchored.planId });
   const assessments = snap ? upsertAssessment(state.assessments ?? [], { ...snap, id: `${anchored.planId}-snapshot` }) : (state.assessments ?? []);
-  return { ...state, plans, progress, assessments, bonus: mergePlanBonus(state.bonus, plan), activePlanId: anchored.planId };
+  return { ...state, plans, progress, assessments, bonus: mergePlanBonus(state.bonus, plan), vocab: mergePlanVocab(state.vocab, plan), activePlanId: anchored.planId };
+}
+
+
+/**
+ * Optional vocabItems in a weekly plan join the Garde-Manger.
+ * Terms are matched case-insensitively after whitespace normalization. Existing ids,
+ * creation dates and learner mastery statuses are preserved; supplied learning content is refreshed.
+ */
+function mergePlanVocab(vocab: VocabItem[], plan: Plan): VocabItem[] {
+  const extra = Array.isArray(plan.vocabItems) ? plan.vocabItems : [];
+  const result = [...vocab];
+  const now = new Date().toISOString();
+  const keyOf = (term: string) => term.trim().replace(/\\s+/g, ' ').toLocaleLowerCase('fr-FR');
+  const seen = new Set<string>();
+  extra.forEach((raw, i) => {
+    if (!isObj(raw) || !isStr(raw.term)) return;
+    const term = raw.term.trim().replace(/\\s+/g, ' ');
+    const key = keyOf(term);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const existingIndex = result.findIndex((v) => keyOf(v.term) === key);
+    const content = {
+      term,
+      meaning: isStr(raw.meaning) ? raw.meaning.trim() : undefined,
+      example: isStr(raw.example) ? raw.example.trim() : undefined,
+      source: isStr(raw.source) ? raw.source.trim() : undefined,
+      notes: isStr(raw.notes) ? raw.notes.trim() : undefined,
+      kind: ['mot', 'expression', 'tournure', 'phrase'].includes(String(raw.kind)) ? raw.kind as VocabItem['kind'] : undefined,
+    };
+    if (existingIndex >= 0) {
+      const previous = result[existingIndex];
+      result[existingIndex] = { ...previous, ...content, status: previous.status, id: previous.id, createdAt: previous.createdAt, updatedAt: now };
+    } else {
+      result.push({ ...content, id: `${plan.planId}-vocab-${i + 1}`, status: 'a_pratiquer', createdAt: now });
+    }
+  });
+  return result;
 }
 
 /**
