@@ -241,6 +241,7 @@ export function buildMarkdownSummary(state: AppState, today: string = toDateKey(
     'Ressources **réelles et vérifiées** : titre exact, éditeur, URL directe qui existe aujourd’hui, durée approximative, disponible au **Canada** (signale les restrictions dans `availabilityNote`). N’invente jamais un titre, une URL ou une durée ; si un épisode précis n’est pas vérifiable, indique clairement que c’est une page de découverte.',
     'Adapte le thème, les formats, la difficulté et la charge à mes ressentis (« Jour par jour », « Ce qui ressort », « Mon bilan du dimanche ») et à mes envies (« Mes envies et ce que j’évite »). Évite ce que je n’aime pas.',
     'Réutilise naturellement quelques mots « À pratiquer » du Garde-Manger dans les consignes ou la conversation, sans tous les forcer.',
+    'Pour **chacun des sept jours**, renseigne `motDuJour` et `expressionDuJour` directement dans l’objet du jour : un mot utile et une expression idiomatique/naturelle, avec sens, exemple en contexte et `kind`. Fais-les varier au fil de la semaine et relie-les si possible au thème et aux activités. Ces deux entrées apparaîtront sur l’écran d’accueil et seront ajoutées au Garde-Manger automatiquement.',
     'Consignes en français, ton bienveillant, sans exercices scolaires.',
     'Facultatif : ajoute 3 à 6 ressources bonus dans `bonusResources` (titre, éditeur, URL vérifiée, thème, format, durée) — elles rejoindront ma Carte des Desserts.',
   ].forEach((x, i) => L.push(`${i + 1}. ${x}`));
@@ -272,6 +273,8 @@ export function buildMarkdownSummary(state: AppState, today: string = toDateKey(
         dayId: 'day-1',
         label: weekday(start).replace(/^./, (c) => c.toUpperCase()),
         date: start,
+        motDuJour: { term: 'un mot utile', meaning: 'Définition courte et précise.', example: 'Une phrase naturelle en contexte.', kind: 'mot' },
+        expressionDuJour: { term: 'une expression idiomatique', meaning: 'Explication de son sens et de son registre.', example: 'Une phrase naturelle en contexte.', kind: 'expression' },
         activities: [
           {
             activityId: 'day-1-core',
