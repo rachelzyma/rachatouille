@@ -372,6 +372,65 @@ export function exportPlanFile(plan: Plan) {
   downloadFile(`rachatouille-plan-${plan.planId}.json`, JSON.stringify(plan, null, 2));
 }
 
-// ---------- Markdown summary for ChatGPT ----------
+
+
+/**
+ * Export a compact, dated learning record for one plan/week.
+ * Unlike the master backup, this contains only that plan's activity record and
+ * learner data created or updated during its date range.
+ */
+export function buildWeeklyRecord(state: AppState, plan: Plan) {
+  const datedDays = plan.days.map((day) => day.date).filter((d): d is string => typeof d === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(d));
+  const startDate = datedDays.length ? [...datedDays].sort()[0] : plan.dateRange?.startDate ?? toDateKey();
+  const endDate = datedDays.length ? [...datedDays].sort().at(-1)! : plan.dateRange?.endDate ?? startDate;
+  const start = new Date(`${startDate}T00:00:00.000Z`).getTime();
+  const end = new Date(`${endDate}T23:59:59.999Z`).getTime();
+  const inRange = (iso?: string) => {
+    if (!iso) return false;
+    const time = new Date(iso).getTime();
+    return Number.isFinite(time) && time >= start && time <= end;
+  };
+  const activities = plan.days.flatMap((day) => day.activities.map((activity) => {
+    const record = state.progress[progressKey(plan.planId, activity.activityId)];
+    return {
+      date: day.date ?? null,
+      day: day.label,
+      activityId: activity.activityId,
+      type: activity.type,
+      title: activity.title,
+      status: record?.status ?? 'not_started',
+      minutesSpent: record?.minutesSpent,
+      completedAt: record?.completedAt,
+      feedback: record?.feedback,
+    };
+  }));
+  return {
+    kind: 'rachatouille-weekly-record',
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    app: 'Rachatouille (Mon Français)',
+    period: { startDate, endDate },
+    plan: { planId: plan.planId, title: plan.title, theme: plan.theme, level: plan.level },
+    activities,
+    weeklyReview: state.reviews?.[plan.planId] ?? null,
+    newVocabulary: state.vocab.filter((v) => inRange(v.createdAt) || inRange(v.updatedAt)),
+    notes: state.notes.filter((n) => inRange(n.createdAt)),
+    studyDays: Object.fromEntries(Object.entries(state.studyDays).filter(([date]) => date >= startDate && date <= endDate)),
+    assessments: (state.assessments ?? []).filter((a) => a.date >= startDate && a.date <= endDate),
+    dailyVocabulary: plan.days.flatMap((day) => [
+      ...(day.motDuJour ? [{ date: day.date ?? null, role: 'motDuJour', ...day.motDuJour }] : []),
+      ...(day.expressionDuJour ? [{ date: day.date ?? null, role: 'expressionDuJour', ...day.expressionDuJour }] : []),
+    ]),
+  };
+}
+
+export function exportWeeklyRecordFile(state: AppState, plan: Plan) {
+  const record = buildWeeklyRecord(state, plan);
+  downloadFile(
+    `rachatouille-suivi-${record.period.startDate}-au-${record.period.endDate}.json`,
+    JSON.stringify(record, null, 2),
+  );
+}
+\n// ---------- Markdown summary for ChatGPT ----------
 // Lives in markdown.ts; re-exported here so existing imports keep working.
 export { buildMarkdownSummary } from './markdown';
