@@ -378,7 +378,7 @@ function Donnees() {
           <div>
             <div className="rounded-3xl bg-[hsl(160_46%_89%)] p-4">
               <div className="font-display text-[19px] text-primary">{result.preview.title}</div>
-              <p className="mt-1 text-[15px]">{result.preview.dayCount} jours · {result.preview.activityCount} activités{result.preview.bonusCount ? ` · ${result.preview.bonusCount} nouveaux desserts` : ''}</p>
+              <p className="mt-1 text-[15px]">{result.preview.dayCount} jours · {result.preview.activityCount} activités{result.preview.bonusCount ? ` · ${result.preview.bonusCount} nouveaux desserts` : ''}{result.preview.vocabCount ? ` · ${result.preview.vocabCount} expressions du Garde-Manger` : ''}</p>
               {!result.preview.needsStartDate && <p className="text-[14px] italic text-muted-foreground">{result.preview.dateRangeLabel}</p>}
               {result.preview.hasSnapshot && <p className="mt-1 text-[14px]">+ le point de ChatGPT sur ton oral (tes priorités du moment)</p>}
             </div>
