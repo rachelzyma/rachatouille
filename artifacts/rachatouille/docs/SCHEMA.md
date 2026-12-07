@@ -22,6 +22,16 @@ Reference fixture: `src/data/plan-semaine-1.json`.
   "deepSessionMinutes": 60,
   "theme": "…",
   "learningObjectives": ["…"],
+  "vocabItems": [                      // optional: imported automatically into the Garde-Manger
+    {
+      "term": "mettre les bouchées doubles", // required
+      "meaning": "Accélérer ses efforts, travailler plus intensément.",
+      "example": "Avant son départ à Paris, elle met les bouchées doubles en français.",
+      "source": "Histoire d'entreprises — épisode Google",
+      "notes": "À réutiliser à l'oral.",
+      "kind": "expression"             // mot | expression | tournure | phrase
+    }
+  ],
   "learnerSnapshot": {                 // optional but asked for every week: ChatGPT's qualitative point on speaking
     "date": "2026-12-06",              // optional, defaults to the import day
     "source": "chatgpt",               // "chatgpt" | "diagnostic"
@@ -62,6 +72,10 @@ Reference fixture: `src/data/plan-semaine-1.json`.
   ]
 }
 ```
+
+### vocabItems → Garde-Manger
+
+On import, each item with a non-empty `term` is added to the Garde-Manger with status `a_pratiquer`. Terms are matched case-insensitively after whitespace normalization. If a term already exists, its id, creation date and learner status (`a_pratiquer`, `utilise` or `maitrise`) are preserved while the supplied meaning, example, source, notes and kind are refreshed. Duplicate terms inside one plan are imported only once. Re-importing a plan is safe: it does not create duplicate vocabulary entries. The import preview displays the number of vocabulary entries in the plan.
 
 ### learnerSnapshot → assessments
 
