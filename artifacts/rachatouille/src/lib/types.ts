@@ -39,6 +39,16 @@ export interface PlanDay {
   [key: string]: unknown;
 }
 
+/** Vocabulary proposed by a weekly plan. The app assigns its own id and mastery status. */
+export interface PlanVocabItem {
+  term: string;
+  meaning?: string;
+  example?: string;
+  source?: string;
+  notes?: string;
+  kind?: VocabKind;
+}
+
 export interface Plan {
   schemaVersion: string;
   planId: string;
@@ -56,6 +66,7 @@ export interface Plan {
   theme?: string;
   learningObjectives?: string[];
   learnerSnapshot?: LearnerSnapshot;
+  vocabItems?: PlanVocabItem[]; // imported into the Garde-Manger; matching terms are updated, not duplicated
   days: PlanDay[];
   [key: string]: unknown;
 }
