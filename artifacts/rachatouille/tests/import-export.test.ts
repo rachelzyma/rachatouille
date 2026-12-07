@@ -132,6 +132,21 @@ test('weekly vocabItems add new expressions and update matching terms without lo
   assert.equal(twice.vocab.find((v) => v.id === existing.id)?.status, 'maitrise');
 });
 
+test('daily mot and expression are imported into the Garde-Manger', () => {
+  const plan = JSON.parse(fixture) as Plan;
+  plan.days[0].motDuJour = { term: 'un mot précis', meaning: 'Un sens précis.', kind: 'mot' };
+  plan.days[0].expressionDuJour = { term: 'tirer son épingle du jeu', meaning: 'Réussir à se distinguer.', kind: 'expression' };
+  const parsed = parseImportFile(JSON.stringify(plan), createInitialState());
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok || parsed.preview.kind !== 'plan') throw new Error('expected plan preview');
+  assert.equal(parsed.preview.vocabCount, 2);
+  const imported = applyPlanImport(createInitialState(), parsed.preview.plan);
+  assert.ok(imported.vocab.some((v) => v.term === 'un mot précis'));
+  assert.ok(imported.vocab.some((v) => v.term === 'tirer son épingle du jeu'));
+  assert.equal(imported.plans[0].days[0].motDuJour?.term, 'un mot précis');
+  assert.equal(imported.plans[0].days[0].expressionDuJour?.term, 'tirer son épingle du jeu');
+});
+
 test('invalid vocabItems are rejected during weekly plan validation', () => {
   const plan = JSON.parse(fixture);
   plan.vocabItems = [{ meaning: 'Missing term' }];
