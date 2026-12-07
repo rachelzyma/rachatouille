@@ -77,7 +77,7 @@ export default function Welcome() {
         </motion.figure>
 
         <motion.div {...item(0.38)} className="mt-4 rounded-[26px] bg-[hsl(248_50%_88%/0.9)] p-6 text-[hsl(262_30%_22%)] shadow-[0_10px_30px_-14px_hsl(262_30%_30%/0.35)]">
-          <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(268_32%_42%)]">Le mot du jour · du Garde-Manger</div>
+          <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(268_32%_42%)]">{todayPlanDay?.motDuJour ? 'Le mot du jour' : 'Le mot du jour · du Garde-Manger'}</div>
           {w ? (
             <>
               <div className="mt-2 font-display text-[28px] leading-tight" data-testid="text-word">{w.term}</div>
