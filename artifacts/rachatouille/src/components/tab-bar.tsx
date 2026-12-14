@@ -6,8 +6,8 @@ import { IconBeret, IconChaise, IconEiffel, IconMacaron } from './illustrations'
 const TABS = [
   { href: '/', label: 'Les Petits Plaisirs', short: 'Petits Plaisirs', Icon: IconEiffel, id: 'plaisirs' },
   { href: '/desserts', label: 'La Carte des Desserts', short: 'Desserts', Icon: IconMacaron, id: 'desserts' },
-  { href: '/addition', label: 'L’Addition', short: 'L’Addition', Icon: IconChaise, id: 'addition' },
   { href: '/carnet', label: 'Mon Carnet', short: 'Mon Carnet', Icon: IconBeret, id: 'carnet' },
+  { href: '/addition', label: 'L’Addition', short: 'L’Addition', Icon: IconChaise, id: 'addition' },
 ];
 
 export default function TabBar() {

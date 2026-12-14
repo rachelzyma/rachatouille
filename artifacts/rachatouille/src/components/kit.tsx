@@ -39,12 +39,14 @@ export function Chip({
   children,
   testId,
   color = 'plum',
+  className,
 }: {
   active?: boolean;
   onClick?: () => void;
   children: ReactNode;
   testId?: string;
   color?: 'plum' | 'tomato' | 'sage' | 'butter';
+  className?: string;
 }) {
   const on = {
     plum: 'bg-primary text-primary-foreground border-primary',
@@ -60,6 +62,7 @@ export function Chip({
       onClick={onClick}
       className={cn(
         'min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[15px] transition-colors',
+        className,
         active ? on : 'border-border bg-card/70 text-foreground/80',
       )}
     >

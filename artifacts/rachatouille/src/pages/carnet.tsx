@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Download, FileUp, NotebookPen, Pencil, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react';
+import { Copy, Download, FileUp, NotebookPen, Pencil, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react';
 import { useAppState, actions } from '@/lib/store';
 import { activePlan } from '@/lib/daily';
 import { diffDays, formatLongFr, toDateKey } from '@/lib/dates';
@@ -14,7 +14,7 @@ import {
   parseImportFile,
   type ImportParseResult,
 } from '@/lib/importExport';
-import type { Interest, VocabItem, VocabKind, VocabStatus, Workload } from '@/lib/types';
+import type { VocabItem, VocabKind, VocabStatus, Workload } from '@/lib/types';
 import { REVIEW_QUESTIONS, WORKLOAD_LABEL } from '@/lib/review';
 import { filterVocab, guessKind } from '@/lib/search';
 import { toast } from '@/hooks/use-toast';
@@ -22,7 +22,6 @@ import { Btn, Chip, ConfirmTap, EmptyState, Eyebrow, Field, PageTitle, Sheet, in
 import { Flower, TourEiffel } from '@/components/illustrations';
 import { cn } from '@/lib/utils';
 
-type Tab = 'garde' | 'envies' | 'notes' | 'donnees';
 const STATUS: { v: VocabStatus; l: string; c: string }[] = [
   { v: 'a_pratiquer', l: 'À pratiquer', c: 'bg-[hsl(48_92%_84%)] text-[hsl(30_55%_26%)]' },
   { v: 'utilise', l: 'Utilisé', c: 'bg-[hsl(354_82%_92%)] text-[hsl(354_57%_40%)]' },
@@ -55,7 +54,7 @@ function GardeManger() {
   };
   const startEdit = (v: VocabItem) => {
     setEdit(v);
-    setF({ term: v.term, meaning: v.meaning ?? '', example: v.example ?? '', source: v.source ?? '', status: v.status, kind: v.kind ?? null });
+    setF({ term: v.term, meaning: [v.meaning, v.example].filter(Boolean).join('\n'), example: '', source: v.source ?? '', status: v.status, kind: v.kind ?? null });
     setOpen(true);
   };
   const save = () => {
@@ -63,7 +62,7 @@ function GardeManger() {
     const clean = {
       term: f.term.trim(),
       meaning: f.meaning.trim() || undefined,
-      example: f.example.trim() || undefined,
+      example: undefined,
       source: f.source.trim() || undefined,
       status: f.status,
       kind: f.kind ?? undefined,
@@ -146,8 +145,7 @@ function GardeManger() {
               {KINDS.map((k) => <Chip key={k.v} active={f.kind === k.v} onClick={() => setF({ ...f, kind: f.kind === k.v ? null : k.v })} testId={`chip-form-kind-${k.v}`}>{k.l}</Chip>)}
             </div>
           </Field>
-          <Field label="Sens"><input data-testid="input-vocab-meaning" className={inputCls} value={f.meaning} onChange={(e) => setF({ ...f, meaning: e.target.value })} /></Field>
-          <Field label="Exemple"><textarea data-testid="input-vocab-example" rows={2} className={inputCls} value={f.example} onChange={(e) => setF({ ...f, example: e.target.value })} /></Field>
+          <Field label="Sens ou exemple"><textarea data-testid="input-vocab-meaning" rows={3} className={inputCls} value={f.meaning} onChange={(e) => setF({ ...f, meaning: e.target.value })} placeholder="Une définition, une phrase ou les deux…" /></Field>
           <Field label="Source"><input data-testid="input-vocab-source" className={inputCls} value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })} placeholder="Les Pieds sur terre" /></Field>
           <Field label="Où j’en suis">
             <div className="flex flex-wrap gap-2">
@@ -157,77 +155,6 @@ function GardeManger() {
           <Btn tone="plum" className="w-full" onClick={save} disabled={!f.term.trim()} data-testid="button-save-vocab">{edit ? 'Enregistrer' : 'Garder ce mot'}</Btn>
         </div>
       </Sheet>
-    </div>
-  );
-}
-
-function InterestTag({ i }: { i: Interest }) {
-  const [editing, setEditing] = useState(false);
-  const [t, setT] = useState(i.text);
-  if (editing)
-    return (
-      <form
-        className="inline-flex items-center gap-1 rounded-full bg-card py-1 pl-3 pr-1"
-        onSubmit={(e) => { e.preventDefault(); if (t.trim()) actions.updateInterest(i.id, t.trim()); setEditing(false); }}
-      >
-        <input autoFocus data-testid={`input-edit-interest-${i.id}`} value={t} onChange={(e) => setT(e.target.value)} onBlur={() => setEditing(false)} className="w-40 bg-transparent outline-none" />
-        <button type="submit" onMouseDown={(e) => e.preventDefault()} aria-label="Enregistrer" data-testid={`button-save-interest-${i.id}`} className="grid h-7 w-7 place-items-center rounded-full bg-primary text-primary-foreground"><Check size={13} /></button>
-      </form>
-    );
-  return (
-    <span data-testid={`tag-interest-${i.id}`} className="inline-flex items-center gap-1 rounded-full bg-card/85 py-1.5 pl-3.5 pr-1.5 text-[15px]">
-      <button onClick={() => { setT(i.text); setEditing(true); }} data-testid={`button-edit-interest-${i.id}`} className="text-left">{i.text}</button>
-      <button aria-label="Retirer" data-testid={`button-remove-interest-${i.id}`} onClick={() => actions.removeInterest(i.id)} className="grid h-6 w-6 place-items-center rounded-full text-muted-foreground hover:bg-muted"><X size={13} /></button>
-    </span>
-  );
-}
-
-function Envies() {
-  const { state } = useAppState();
-  const [like, setLike] = useState('');
-  const [avoid, setAvoid] = useState('');
-  const col = (kind: 'interet' | 'a_eviter', val: string, set: (s: string) => void, title: string, tint: string, ph: string) => (
-    <section className="rounded-3xl p-4" style={{ background: tint }}>
-      <div className="font-display text-[18px] text-primary">{title}</div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {state.interests.filter((i) => i.kind === kind).map((i) => <InterestTag key={i.id} i={i} />)}
-      </div>
-      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (val.trim()) { actions.addInterest(val.trim(), kind); set(''); } }}>
-        <input data-testid={`input-${kind}`} className={inputCls} value={val} onChange={(e) => set(e.target.value)} placeholder={ph} />
-        <button type="submit" aria-label="Ajouter" data-testid={`button-add-${kind}`} className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Plus size={18} /></button>
-      </form>
-    </section>
-  );
-  return (
-    <div className="space-y-4">
-      <p className="text-[15px] italic text-muted-foreground">Touche une étiquette pour la modifier. Tout ceci part dans le bilan pour ChatGPT.</p>
-      {col('interet', like, setLike, 'Ce qui me fait envie', 'hsl(160 46% 89%)', 'urbanisme, cinéma, gastronomie…')}
-      {col('a_eviter', avoid, setAvoid, 'Plutôt pas, merci', 'hsl(354 82% 95%)', 'faits divers sordides…')}
-    </div>
-  );
-}
-
-function Notes() {
-  const { state } = useAppState();
-  const [t, setT] = useState('');
-  return (
-    <div>
-      <div className="rounded-3xl border border-card-border bg-card p-4">
-        <textarea data-testid="input-note" rows={3} className={inputCls} value={t} onChange={(e) => setT(e.target.value)} placeholder="Une pensée, une envie pour la semaine prochaine…" />
-        <Btn tone="plum" className="mt-3 w-full" disabled={!t.trim()} onClick={() => { actions.addNote(t.trim()); setT(''); }} data-testid="button-add-note">Noter</Btn>
-      </div>
-      <div className="mt-4 space-y-3">
-        {state.notes.length === 0 && <EmptyState art={<Flower size={40} />} title="Page blanche" text="Les notes libres voyagent aussi dans le bilan pour ChatGPT." />}
-        {state.notes.map((n) => (
-          <div key={n.id} data-testid={`card-note-${n.id}`} className="rounded-3xl bg-[hsl(48_92%_90%)] p-4">
-            <p className="whitespace-pre-wrap text-[16px]">{n.text}</p>
-            <div className="mt-2 flex items-center justify-between text-[13px] text-muted-foreground">
-              <span>{new Date(n.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</span>
-              <ConfirmTap onConfirm={() => actions.removeNote(n.id)} testId={`button-remove-note-${n.id}`}><Trash2 size={14} /></ConfirmTap>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -275,7 +202,7 @@ function BilanForm({ planId, onDone }: { planId: string; onDone: () => void }) {
   );
 }
 
-function Donnees() {
+export function Donnees() {
   const { state } = useAppState();
   const plan = activePlan(state);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -284,6 +211,7 @@ function Donnees() {
   const [bilanOpen, setBilanOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [startDate, setStartDate] = useState('');
+  const [showData, setShowData] = useState(false);
   const backupNow = () => {
     exportBackupFile(state);
     actions.recordBackup();
@@ -331,6 +259,16 @@ function Donnees() {
 
   return (
     <div className="space-y-3">
+      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
+      <div className="grid grid-cols-2 gap-3">
+        {row(<Download size={20} />, 'Exporter mes données JSON', backupAge, backupNow, 'button-export-backup')}
+        {row(<FileUp size={20} />, 'Importer un plan JSON', 'Importer un nouveau plan', () => fileRef.current?.click(), 'button-import')}
+      </div>
+      <button onClick={() => setShowData((v) => !v)} className="flex w-full items-center justify-between rounded-3xl border border-card-border bg-card p-4 text-left" data-testid="button-open-data-details">
+        <span><span className="block font-display text-[17px] text-primary">Mes données</span><span className="block text-[14px] text-muted-foreground">Bilans, exports et gestion du carnet</span></span>
+        <span className="text-xl text-primary">{showData ? '−' : '+'}</span>
+      </button>
+      {showData && <div className="space-y-3">
       <div className="gingham rounded-3xl p-[6px]">
         <div className="rounded-[20px] bg-card p-4">
           <Eyebrow>Chez toi, seulement</Eyebrow>
@@ -338,9 +276,6 @@ function Donnees() {
           <p className="mt-2 text-[13px] text-muted-foreground">{counts.plans} plan · {counts.activities} activités · {counts.vocab} mots · {counts.notes} notes · {counts.studyDays} jours d’étude</p>
         </div>
       </div>
-      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
-      {row(<FileUp size={20} />, 'Importer un plan JSON', 'Nouveau plan de la semaine, ou une sauvegarde', () => fileRef.current?.click(), 'button-import')}
-      {row(<Download size={20} />, 'Sauvegarde complète (tout mon historique)', backupAge, backupNow, 'button-export-backup')}
       {row(<Download size={20} />, 'Exporter le suivi de cette semaine', plan ? 'Activités, retours, bilan et nouveaux mots de ce plan' : 'Aucun plan actif', () => plan && exportWeeklyRecordFile(state, plan), 'button-export-weekly', !plan)}
       {row(<Download size={20} />, 'Exporter le plan JSON', plan ? plan.title : 'Aucun plan actif', () => plan && exportPlanFile(plan), 'button-export-plan', !plan)}
       <div className="pt-2"><Eyebrow>Le dimanche soir</Eyebrow></div>
@@ -353,7 +288,7 @@ function Donnees() {
           <Eyebrow>Plan actif</Eyebrow>
           <div className="mt-2 space-y-2">
             {state.plans.map((p) => (
-              <Chip key={p.planId} active={p.planId === plan?.planId} onClick={() => actions.setActivePlan(p.planId)} testId={`chip-plan-${p.planId}`}>{p.title}</Chip>
+              <Chip key={p.planId} active={p.planId === plan?.planId} onClick={() => actions.setActivePlan(p.planId)} testId={`chip-plan-${p.planId}`} className="max-w-full whitespace-normal text-left"><span className="block min-w-0 whitespace-normal break-words text-left">{p.title}</span></Chip>
             ))}
           </div>
         </div>
@@ -363,7 +298,8 @@ function Donnees() {
         <RotateCcw size={14} /> Tout remettre à zéro
       </button>
 
-      <Sheet open={!!result} onClose={() => setResult(null)} title={result?.ok ? 'Aperçu avant import' : 'Ce fichier coince'}>
+      </div>
+            <Sheet open={!!result} onClose={() => setResult(null)} title={result?.ok ? 'Aperçu avant import' : 'Ce fichier coince'}>
         {result && !result.ok && (
           <div>
             <p className="text-[15px] text-muted-foreground">Rien n’a été modifié. Voici ce qui ne va pas :</p>
@@ -446,34 +382,11 @@ function Donnees() {
   );
 }
 
-const TABS: { id: Tab; l: string }[] = [
-  { id: 'garde', l: 'Garde-Manger' },
-  { id: 'envies', l: 'Envies' },
-  { id: 'notes', l: 'Notes' },
-  { id: 'donnees', l: 'Mes données' },
-];
-
 export default function Carnet() {
-  const [tab, setTab] = useState<Tab>('garde');
   return (
     <div>
-      <PageTitle eyebrow="Rien que pour moi" title="Mon Carnet" sub="Mots en bocal, envies, pensées — et les clés de la maison." />
-      <div className="px-5">
-        <div className="flex gap-1 rounded-full border border-card-border bg-card p-1 shadow-[0_6px_18px_-12px_hsl(268_30%_30%/0.35)]">
-          {TABS.map((t) => (
-            <button key={t.id} data-testid={`tab-carnet-${t.id}`} onClick={() => setTab(t.id)} className={cn('relative min-h-10 flex-auto rounded-full px-2 font-display text-[14px] whitespace-nowrap', tab === t.id ? 'text-primary-foreground' : 'text-muted-foreground')}>
-              {tab === t.id && <motion.span layoutId="carnet-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-              <span className="relative">{t.l}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="px-5 pt-4">
-        {tab === 'garde' && <GardeManger />}
-        {tab === 'envies' && <Envies />}
-        {tab === 'notes' && <Notes />}
-        {tab === 'donnees' && <Donnees />}
-      </motion.div>
+      <PageTitle eyebrow="Rien que pour moi" title="Mon Carnet" sub="Les mots que tu gardes, et rien de plus." />
+      <div className="px-5 pt-4"><GardeManger /></div>
     </div>
   );
 }
