@@ -36,6 +36,7 @@ export default function Welcome() {
   const proceed = () => actions.markWelcomeSeen();
   const scrollRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef(0);
+  const touchStartedAtBottom = useRef(false);
   const item = (d: number) => ({
     initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
@@ -54,11 +55,16 @@ export default function Welcome() {
       <motion.div
         className="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-safe pb-[calc(env(safe-area-inset-bottom)+20px)]" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
         ref={scrollRef}
-        onTouchStart={(e) => { touchStartY.current = e.touches[0]?.clientY ?? 0; }}
+        onTouchStart={(e) => {
+          touchStartY.current = e.touches[0]?.clientY ?? 0;
+          const el = scrollRef.current;
+          touchStartedAtBottom.current = !!el && el.scrollTop + el.clientHeight >= el.scrollHeight - 24;
+        }}
         onTouchEnd={(e) => {
           const delta = (e.changedTouches[0]?.clientY ?? 0) - touchStartY.current;
           const el = scrollRef.current;
-          if (delta < -80 && el && el.scrollTop + el.clientHeight >= el.scrollHeight - 24) proceed();
+          if (touchStartedAtBottom.current && delta < -80 && el && el.scrollTop + el.clientHeight >= el.scrollHeight - 24) proceed();
+          touchStartedAtBottom.current = false;
         }}
       >
         <motion.div {...item(0.05)} className="mt-6 flex items-center justify-between">
