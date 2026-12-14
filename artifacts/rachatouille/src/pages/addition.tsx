@@ -5,7 +5,7 @@ import { streakLabel } from '@/lib/daily';
 import { addDays, formatShortFr, fromDateKey, toDateKey } from '@/lib/dates';
 import { computeProgress, formatMinutes, typeLabel } from '@/lib/progress';
 import { Eyebrow, PageTitle } from '@/components/kit';
-import { latestAssessments } from '@/lib/assessments';
+import { Donnees } from './carnet';
 import { Croissant, Flower } from '@/components/illustrations';
 import { CroissantRow } from '@/components/welcome';
 
@@ -30,32 +30,6 @@ function Bar({ label, n, max, color }: { label: string; n: number; max: number; 
       </div>
       <span className="w-6 text-right font-display tabular-nums">{n}</span>
     </div>
-  );
-}
-
-/** "Mes priorités du moment": focus areas from the latest speaking assessment (plan learnerSnapshot). */
-function Priorites() {
-  const { state } = useAppState();
-  const [last] = latestAssessments(state, 1);
-  const focus = last ? (last.focusAreas.length ? last.focusAreas : Object.entries(last.dimensions).filter(([, d]) => d.level === 'priorité').map(([k, d]) => `${k} — ${d.observation}`)) : [];
-  const strengths = last ? Object.entries(last.dimensions).filter(([, d]) => d.level === 'point fort').map(([k]) => k) : [];
-  return (
-    <section className="rounded-[28px] border border-card-border bg-[hsl(248_50%_96%)] p-5" data-testid="section-priorites">
-      <Eyebrow>Mes priorités du moment</Eyebrow>
-      {!last ? (
-        <p className="mt-2 text-[15px] italic text-muted-foreground">ChatGPT les ajoutera avec ton prochain plan, à partir de vos conversations.</p>
-      ) : (
-        <>
-          <ul className="mt-2 space-y-1.5" data-testid="list-focus-areas">
-            {focus.map((f) => (
-              <li key={f} className="flex gap-2 text-[16px] leading-snug"><Flower size={15} className="mt-1 shrink-0" />{f}</li>
-            ))}
-          </ul>
-          {strengths.length > 0 && <p className="mt-3 text-[14px] text-foreground/75">Points forts : {strengths.join(', ')}</p>}
-          <p className="mt-2 text-[12px] italic text-muted-foreground">{last.source === 'diagnostic' ? 'Diagnostic' : 'Point ChatGPT'} du {formatShortFr(last.date)}</p>
-        </>
-      )}
-    </section>
   );
 }
 
@@ -85,7 +59,7 @@ export default function Addition() {
     <div>
       <PageTitle eyebrow="Le bilan, sans reproche" title="L’Addition" sub="Ce que tu as savouré. Les jours sautés ne coûtent rien ici." />
       <div className="space-y-5 px-5">
-        <Priorites />
+        <Donnees />
         <section className="relative overflow-hidden rounded-[28px] bg-[hsl(48_95%_88%)] p-5 text-center">
           <CroissantRow count={pr.streak} max={14} size={28} />
           <div className="mt-2 font-display text-[24px] text-[hsl(28_60%_30%)]">{streakLabel(pr.streak)}</div>

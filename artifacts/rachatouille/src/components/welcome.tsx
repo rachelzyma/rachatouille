@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useRef } from 'react';
 import { useAppState, actions } from '@/lib/store';
 import { activePlan, croissantStreak, quoteOfTheDay, resolvePlanDays, streakLabel, wordOfTheDay } from '@/lib/daily';
 import { formatLongFr, toDateKey } from '@/lib/dates';
@@ -33,6 +34,8 @@ export default function Welcome() {
   const expression = todayPlanDay?.expressionDuJour;
   const streak = croissantStreak(state, today);
   const proceed = () => actions.markWelcomeSeen();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const touchStartY = useRef(0);
   const item = (d: number) => ({
     initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
@@ -49,12 +52,13 @@ export default function Welcome() {
       }}
     >
       <motion.div
-        className="flex h-full flex-col overflow-y-auto px-6 pt-safe pb-[calc(env(safe-area-inset-bottom)+20px)]"
-        drag="y"
-        dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={{ top: 0.5, bottom: 0.1 }}
-        onDragEnd={(_, i) => {
-          if (i.offset.y < -90 || i.velocity.y < -500) proceed();
+        className="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-safe pb-[calc(env(safe-area-inset-bottom)+20px)]" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
+        ref={scrollRef}
+        onTouchStart={(e) => { touchStartY.current = e.touches[0]?.clientY ?? 0; }}
+        onTouchEnd={(e) => {
+          const delta = (e.changedTouches[0]?.clientY ?? 0) - touchStartY.current;
+          const el = scrollRef.current;
+          if (delta < -80 && el && el.scrollTop + el.clientHeight >= el.scrollHeight - 24) proceed();
         }}
       >
         <motion.div {...item(0.05)} className="mt-6 flex items-center justify-between">
@@ -116,7 +120,7 @@ export default function Welcome() {
             transition={{ repeat: Infinity, duration: 2 }}
             className="min-h-10 px-4 text-[13px] italic text-primary/70"
           >
-            glisse vers le haut
+            fais défiler jusqu’en bas, puis glisse vers le haut
           </motion.button>
         </motion.div>
       </motion.div>

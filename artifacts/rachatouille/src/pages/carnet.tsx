@@ -22,7 +22,7 @@ import { Btn, Chip, ConfirmTap, EmptyState, Eyebrow, Field, PageTitle, Sheet, in
 import { Flower, TourEiffel } from '@/components/illustrations';
 import { cn } from '@/lib/utils';
 
-type Tab = 'garde' | 'envies' | 'notes' | 'donnees';
+type Tab = 'garde';
 const STATUS: { v: VocabStatus; l: string; c: string }[] = [
   { v: 'a_pratiquer', l: 'À pratiquer', c: 'bg-[hsl(48_92%_84%)] text-[hsl(30_55%_26%)]' },
   { v: 'utilise', l: 'Utilisé', c: 'bg-[hsl(354_82%_92%)] text-[hsl(354_57%_40%)]' },
@@ -55,7 +55,7 @@ function GardeManger() {
   };
   const startEdit = (v: VocabItem) => {
     setEdit(v);
-    setF({ term: v.term, meaning: v.meaning ?? '', example: v.example ?? '', source: v.source ?? '', status: v.status, kind: v.kind ?? null });
+    setF({ term: v.term, meaning: [v.meaning, v.example].filter(Boolean).join('\n'), example: '', source: v.source ?? '', status: v.status, kind: v.kind ?? null });
     setOpen(true);
   };
   const save = () => {
@@ -63,7 +63,7 @@ function GardeManger() {
     const clean = {
       term: f.term.trim(),
       meaning: f.meaning.trim() || undefined,
-      example: f.example.trim() || undefined,
+      example: undefined,
       source: f.source.trim() || undefined,
       status: f.status,
       kind: f.kind ?? undefined,
@@ -146,8 +146,7 @@ function GardeManger() {
               {KINDS.map((k) => <Chip key={k.v} active={f.kind === k.v} onClick={() => setF({ ...f, kind: f.kind === k.v ? null : k.v })} testId={`chip-form-kind-${k.v}`}>{k.l}</Chip>)}
             </div>
           </Field>
-          <Field label="Sens"><input data-testid="input-vocab-meaning" className={inputCls} value={f.meaning} onChange={(e) => setF({ ...f, meaning: e.target.value })} /></Field>
-          <Field label="Exemple"><textarea data-testid="input-vocab-example" rows={2} className={inputCls} value={f.example} onChange={(e) => setF({ ...f, example: e.target.value })} /></Field>
+          <Field label="Sens ou exemple"><textarea data-testid="input-vocab-meaning" rows={3} className={inputCls} value={f.meaning} onChange={(e) => setF({ ...f, meaning: e.target.value })} placeholder="Une définition, une phrase ou les deux…" /></Field>
           <Field label="Source"><input data-testid="input-vocab-source" className={inputCls} value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })} placeholder="Les Pieds sur terre" /></Field>
           <Field label="Où j’en suis">
             <div className="flex flex-wrap gap-2">
@@ -275,7 +274,7 @@ function BilanForm({ planId, onDone }: { planId: string; onDone: () => void }) {
   );
 }
 
-function Donnees() {
+export function Donnees() {
   const { state } = useAppState();
   const plan = activePlan(state);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -284,6 +283,7 @@ function Donnees() {
   const [bilanOpen, setBilanOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [startDate, setStartDate] = useState('');
+  const [showData, setShowData] = useState(false);
   const backupNow = () => {
     exportBackupFile(state);
     actions.recordBackup();
@@ -339,8 +339,15 @@ function Donnees() {
         </div>
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
-      {row(<FileUp size={20} />, 'Importer un plan JSON', 'Nouveau plan de la semaine, ou une sauvegarde', () => fileRef.current?.click(), 'button-import')}
-      {row(<Download size={20} />, 'Sauvegarde complète (tout mon historique)', backupAge, backupNow, 'button-export-backup')}
+      <div className="grid grid-cols-2 gap-3">
+        {row(<Download size={20} />, 'Exporter mes données JSON', backupAge, backupNow, 'button-export-backup')}
+        {row(<FileUp size={20} />, 'Importer un plan JSON', 'Importer un nouveau plan', () => fileRef.current?.click(), 'button-import')}
+      </div>
+      <button onClick={() => setShowData((v) => !v)} className="flex w-full items-center justify-between rounded-3xl border border-card-border bg-card p-4 text-left" data-testid="button-open-data-details">
+        <span><span className="block font-display text-[17px] text-primary">Mes données</span><span className="block text-[14px] text-muted-foreground">Bilans, exports et gestion du carnet</span></span>
+        <span className="text-xl text-primary">{showData ? '−' : '+'}</span>
+      </button>
+      {showData && <div className="space-y-3">
       {row(<Download size={20} />, 'Exporter le suivi de cette semaine', plan ? 'Activités, retours, bilan et nouveaux mots de ce plan' : 'Aucun plan actif', () => plan && exportWeeklyRecordFile(state, plan), 'button-export-weekly', !plan)}
       {row(<Download size={20} />, 'Exporter le plan JSON', plan ? plan.title : 'Aucun plan actif', () => plan && exportPlanFile(plan), 'button-export-plan', !plan)}
       <div className="pt-2"><Eyebrow>Le dimanche soir</Eyebrow></div>
@@ -353,7 +360,7 @@ function Donnees() {
           <Eyebrow>Plan actif</Eyebrow>
           <div className="mt-2 space-y-2">
             {state.plans.map((p) => (
-              <Chip key={p.planId} active={p.planId === plan?.planId} onClick={() => actions.setActivePlan(p.planId)} testId={`chip-plan-${p.planId}`}>{p.title}</Chip>
+              <Chip key={p.planId} active={p.planId === plan?.planId} onClick={() => actions.setActivePlan(p.planId)} testId={`chip-plan-${p.planId}`}><span className="block min-w-0 whitespace-normal break-words text-left">{p.title}</span></Chip>
             ))}
           </div>
         </div>
@@ -363,7 +370,8 @@ function Donnees() {
         <RotateCcw size={14} /> Tout remettre à zéro
       </button>
 
-      <Sheet open={!!result} onClose={() => setResult(null)} title={result?.ok ? 'Aperçu avant import' : 'Ce fichier coince'}>
+      </div>
+            <Sheet open={!!result} onClose={() => setResult(null)} title={result?.ok ? 'Aperçu avant import' : 'Ce fichier coince'}>
         {result && !result.ok && (
           <div>
             <p className="text-[15px] text-muted-foreground">Rien n’a été modifié. Voici ce qui ne va pas :</p>
@@ -446,34 +454,11 @@ function Donnees() {
   );
 }
 
-const TABS: { id: Tab; l: string }[] = [
-  { id: 'garde', l: 'Garde-Manger' },
-  { id: 'envies', l: 'Envies' },
-  { id: 'notes', l: 'Notes' },
-  { id: 'donnees', l: 'Mes données' },
-];
-
 export default function Carnet() {
-  const [tab, setTab] = useState<Tab>('garde');
   return (
     <div>
-      <PageTitle eyebrow="Rien que pour moi" title="Mon Carnet" sub="Mots en bocal, envies, pensées — et les clés de la maison." />
-      <div className="px-5">
-        <div className="flex gap-1 rounded-full border border-card-border bg-card p-1 shadow-[0_6px_18px_-12px_hsl(268_30%_30%/0.35)]">
-          {TABS.map((t) => (
-            <button key={t.id} data-testid={`tab-carnet-${t.id}`} onClick={() => setTab(t.id)} className={cn('relative min-h-10 flex-auto rounded-full px-2 font-display text-[14px] whitespace-nowrap', tab === t.id ? 'text-primary-foreground' : 'text-muted-foreground')}>
-              {tab === t.id && <motion.span layoutId="carnet-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-              <span className="relative">{t.l}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="px-5 pt-4">
-        {tab === 'garde' && <GardeManger />}
-        {tab === 'envies' && <Envies />}
-        {tab === 'notes' && <Notes />}
-        {tab === 'donnees' && <Donnees />}
-      </motion.div>
+      <PageTitle eyebrow="Rien que pour moi" title="Mon Carnet" sub="Les mots que tu gardes, et rien de plus." />
+      <div className="px-5 pt-4"><GardeManger /></div>
     </div>
   );
 }
