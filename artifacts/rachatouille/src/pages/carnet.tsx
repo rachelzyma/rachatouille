@@ -288,7 +288,7 @@ export function Donnees() {
           <Eyebrow>Plan actif</Eyebrow>
           <div className="mt-2 space-y-2">
             {state.plans.map((p) => (
-              <Chip key={p.planId} active={p.planId === plan?.planId} onClick={() => actions.setActivePlan(p.planId)} testId={`chip-plan-${p.planId}`}><span className="block min-w-0 whitespace-normal break-words text-left">{p.title}</span></Chip>
+              <Chip key={p.planId} active={p.planId === plan?.planId} onClick={() => actions.setActivePlan(p.planId)} testId={`chip-plan-${p.planId}`} className="max-w-full whitespace-normal text-left"><span className="block min-w-0 whitespace-normal break-words text-left">{p.title}</span></Chip>
             ))}
           </div>
         </div>
