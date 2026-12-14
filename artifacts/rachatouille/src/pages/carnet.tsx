@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Download, FileUp, NotebookPen, Pencil, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react';
+import { Copy, Download, FileUp, NotebookPen, Pencil, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react';
 import { useAppState, actions } from '@/lib/store';
 import { activePlan } from '@/lib/daily';
 import { diffDays, formatLongFr, toDateKey } from '@/lib/dates';
