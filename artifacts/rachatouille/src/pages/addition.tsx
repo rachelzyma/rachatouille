@@ -6,7 +6,7 @@ import { addDays, formatShortFr, fromDateKey, toDateKey } from '@/lib/dates';
 import { computeProgress, formatMinutes, typeLabel } from '@/lib/progress';
 import { Eyebrow, PageTitle } from '@/components/kit';
 import { Donnees } from './carnet';
-import { Croissant, Flower } from '@/components/illustrations';
+import { Croissant } from '@/components/illustrations';
 import { CroissantRow } from '@/components/welcome';
 
 function Stat({ label, value, unit, tint, i }: { label: string; value: string | number; unit?: string; tint: string; i: number }) {

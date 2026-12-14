@@ -14,7 +14,7 @@ import {
   parseImportFile,
   type ImportParseResult,
 } from '@/lib/importExport';
-import type { VocabItem, VocabKind, VocabStatus, Workload } from '@/lib/types';
+import type { Interest, VocabItem, VocabKind, VocabStatus, Workload } from '@/lib/types';
 import { REVIEW_QUESTIONS, WORKLOAD_LABEL } from '@/lib/review';
 import { filterVocab, guessKind } from '@/lib/search';
 import { toast } from '@/hooks/use-toast';
@@ -22,6 +22,7 @@ import { Btn, Chip, ConfirmTap, EmptyState, Eyebrow, Field, PageTitle, Sheet, in
 import { Flower, TourEiffel } from '@/components/illustrations';
 import { cn } from '@/lib/utils';
 
+type Tab = 'garde';
 const STATUS: { v: VocabStatus; l: string; c: string }[] = [
   { v: 'a_pratiquer', l: 'À pratiquer', c: 'bg-[hsl(48_92%_84%)] text-[hsl(30_55%_26%)]' },
   { v: 'utilise', l: 'Utilisé', c: 'bg-[hsl(354_82%_92%)] text-[hsl(354_57%_40%)]' },
@@ -159,6 +160,77 @@ function GardeManger() {
   );
 }
 
+function InterestTag({ i }: { i: Interest }) {
+  const [editing, setEditing] = useState(false);
+  const [t, setT] = useState(i.text);
+  if (editing)
+    return (
+      <form
+        className="inline-flex items-center gap-1 rounded-full bg-card py-1 pl-3 pr-1"
+        onSubmit={(e) => { e.preventDefault(); if (t.trim()) actions.updateInterest(i.id, t.trim()); setEditing(false); }}
+      >
+        <input autoFocus data-testid={`input-edit-interest-${i.id}`} value={t} onChange={(e) => setT(e.target.value)} onBlur={() => setEditing(false)} className="w-40 bg-transparent outline-none" />
+        <button type="submit" onMouseDown={(e) => e.preventDefault()} aria-label="Enregistrer" data-testid={`button-save-interest-${i.id}`} className="grid h-7 w-7 place-items-center rounded-full bg-primary text-primary-foreground"><Check size={13} /></button>
+      </form>
+    );
+  return (
+    <span data-testid={`tag-interest-${i.id}`} className="inline-flex items-center gap-1 rounded-full bg-card/85 py-1.5 pl-3.5 pr-1.5 text-[15px]">
+      <button onClick={() => { setT(i.text); setEditing(true); }} data-testid={`button-edit-interest-${i.id}`} className="text-left">{i.text}</button>
+      <button aria-label="Retirer" data-testid={`button-remove-interest-${i.id}`} onClick={() => actions.removeInterest(i.id)} className="grid h-6 w-6 place-items-center rounded-full text-muted-foreground hover:bg-muted"><X size={13} /></button>
+    </span>
+  );
+}
+
+function Envies() {
+  const { state } = useAppState();
+  const [like, setLike] = useState('');
+  const [avoid, setAvoid] = useState('');
+  const col = (kind: 'interet' | 'a_eviter', val: string, set: (s: string) => void, title: string, tint: string, ph: string) => (
+    <section className="rounded-3xl p-4" style={{ background: tint }}>
+      <div className="font-display text-[18px] text-primary">{title}</div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {state.interests.filter((i) => i.kind === kind).map((i) => <InterestTag key={i.id} i={i} />)}
+      </div>
+      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (val.trim()) { actions.addInterest(val.trim(), kind); set(''); } }}>
+        <input data-testid={`input-${kind}`} className={inputCls} value={val} onChange={(e) => set(e.target.value)} placeholder={ph} />
+        <button type="submit" aria-label="Ajouter" data-testid={`button-add-${kind}`} className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Plus size={18} /></button>
+      </form>
+    </section>
+  );
+  return (
+    <div className="space-y-4">
+      <p className="text-[15px] italic text-muted-foreground">Touche une étiquette pour la modifier. Tout ceci part dans le bilan pour ChatGPT.</p>
+      {col('interet', like, setLike, 'Ce qui me fait envie', 'hsl(160 46% 89%)', 'urbanisme, cinéma, gastronomie…')}
+      {col('a_eviter', avoid, setAvoid, 'Plutôt pas, merci', 'hsl(354 82% 95%)', 'faits divers sordides…')}
+    </div>
+  );
+}
+
+function Notes() {
+  const { state } = useAppState();
+  const [t, setT] = useState('');
+  return (
+    <div>
+      <div className="rounded-3xl border border-card-border bg-card p-4">
+        <textarea data-testid="input-note" rows={3} className={inputCls} value={t} onChange={(e) => setT(e.target.value)} placeholder="Une pensée, une envie pour la semaine prochaine…" />
+        <Btn tone="plum" className="mt-3 w-full" disabled={!t.trim()} onClick={() => { actions.addNote(t.trim()); setT(''); }} data-testid="button-add-note">Noter</Btn>
+      </div>
+      <div className="mt-4 space-y-3">
+        {state.notes.length === 0 && <EmptyState art={<Flower size={40} />} title="Page blanche" text="Les notes libres voyagent aussi dans le bilan pour ChatGPT." />}
+        {state.notes.map((n) => (
+          <div key={n.id} data-testid={`card-note-${n.id}`} className="rounded-3xl bg-[hsl(48_92%_90%)] p-4">
+            <p className="whitespace-pre-wrap text-[16px]">{n.text}</p>
+            <div className="mt-2 flex items-center justify-between text-[13px] text-muted-foreground">
+              <span>{new Date(n.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</span>
+              <ConfirmTap onConfirm={() => actions.removeNote(n.id)} testId={`button-remove-note-${n.id}`}><Trash2 size={14} /></ConfirmTap>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** "Dernière sauvegarde aujourd’hui / hier / il y a 12 jours". */
 function backupAgeLabel(iso?: string): string {
   if (!iso) return 'Jamais sauvegardé — pense à le faire';
@@ -259,6 +331,13 @@ export function Donnees() {
 
   return (
     <div className="space-y-3">
+      <div className="gingham rounded-3xl p-[6px]">
+        <div className="rounded-[20px] bg-card p-4">
+          <Eyebrow>Chez toi, seulement</Eyebrow>
+          <p className="mt-1 text-[15px] leading-relaxed">Tout vit sur ce téléphone, dans ce navigateur. Rien n’est envoyé ailleurs. Garde une sauvegarde de temps en temps — si le téléphone se perd, le carnet aussi.</p>
+          <p className="mt-2 text-[13px] text-muted-foreground">{counts.plans} plan · {counts.activities} activités · {counts.vocab} mots · {counts.notes} notes · {counts.studyDays} jours d’étude</p>
+        </div>
+      </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
       <div className="grid grid-cols-2 gap-3">
         {row(<Download size={20} />, 'Exporter mes données JSON', backupAge, backupNow, 'button-export-backup')}
@@ -269,13 +348,6 @@ export function Donnees() {
         <span className="text-xl text-primary">{showData ? '−' : '+'}</span>
       </button>
       {showData && <div className="space-y-3">
-      <div className="gingham rounded-3xl p-[6px]">
-        <div className="rounded-[20px] bg-card p-4">
-          <Eyebrow>Chez toi, seulement</Eyebrow>
-          <p className="mt-1 text-[15px] leading-relaxed">Tout vit sur ce téléphone, dans ce navigateur. Rien n’est envoyé ailleurs. Garde une sauvegarde de temps en temps — si le téléphone se perd, le carnet aussi.</p>
-          <p className="mt-2 text-[13px] text-muted-foreground">{counts.plans} plan · {counts.activities} activités · {counts.vocab} mots · {counts.notes} notes · {counts.studyDays} jours d’étude</p>
-        </div>
-      </div>
       {row(<Download size={20} />, 'Exporter le suivi de cette semaine', plan ? 'Activités, retours, bilan et nouveaux mots de ce plan' : 'Aucun plan actif', () => plan && exportWeeklyRecordFile(state, plan), 'button-export-weekly', !plan)}
       {row(<Download size={20} />, 'Exporter le plan JSON', plan ? plan.title : 'Aucun plan actif', () => plan && exportPlanFile(plan), 'button-export-plan', !plan)}
       <div className="pt-2"><Eyebrow>Le dimanche soir</Eyebrow></div>
