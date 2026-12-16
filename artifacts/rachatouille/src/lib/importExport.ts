@@ -431,6 +431,7 @@ export function exportWeeklyRecordFile(state: AppState, plan: Plan) {
     JSON.stringify(record, null, 2),
   );
 }
-\n// ---------- Markdown summary for ChatGPT ----------
+
+// ---------- Markdown summary for ChatGPT ----------
 // Lives in markdown.ts; re-exported here so existing imports keep working.
 export { buildMarkdownSummary } from './markdown';
