@@ -298,8 +298,8 @@ export function Donnees() {
         <RotateCcw size={14} /> Tout remettre à zéro
       </button>
 
-      </div>
-            <Sheet open={!!result} onClose={() => setResult(null)} title={result?.ok ? 'Aperçu avant import' : 'Ce fichier coince'}>
+      </div>}
+      <Sheet open={!!result} onClose={() => setResult(null)} title={result?.ok ? 'Aperçu avant import' : 'Ce fichier coince'}>
         {result && !result.ok && (
           <div>
             <p className="text-[15px] text-muted-foreground">Rien n’a été modifié. Voici ce qui ne va pas :</p>
