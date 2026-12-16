@@ -257,12 +257,20 @@ export function Donnees() {
     </button>
   );
 
+  const tile = (icon: React.ReactNode, title: string, text: string, onClick: () => void, testId: string) => (
+    <button data-testid={testId} onClick={onClick} className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-3xl border border-card-border bg-card p-4 text-center active:scale-[0.99]">
+      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[hsl(354_82%_95%)] text-accent">{icon}</span>
+      <span className="font-display text-[17px] leading-tight text-primary">{title}</span>
+      <span className="text-[13px] leading-snug text-muted-foreground">{text}</span>
+    </button>
+  );
+
   return (
     <div className="space-y-3">
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" data-testid="input-import-file" onChange={(e) => onFile(e.target.files?.[0])} />
       <div className="grid grid-cols-2 gap-3">
-        {row(<Download size={20} />, 'Exporter mes données JSON', backupAge, backupNow, 'button-export-backup')}
-        {row(<FileUp size={20} />, 'Importer un plan JSON', 'Importer un nouveau plan', () => fileRef.current?.click(), 'button-import')}
+        {tile(<Download size={28} />, 'Exporter mes données JSON', backupAge, backupNow, 'button-export-backup')}
+        {tile(<FileUp size={28} />, 'Importer un plan JSON', 'Importer un nouveau plan', () => fileRef.current?.click(), 'button-import')}
       </div>
       <button onClick={() => setShowData((v) => !v)} className="flex w-full items-center justify-between rounded-3xl border border-card-border bg-card p-4 text-left" data-testid="button-open-data-details">
         <span><span className="block font-display text-[17px] text-primary">Mes données</span><span className="block text-[14px] text-muted-foreground">Bilans, exports et gestion du carnet</span></span>

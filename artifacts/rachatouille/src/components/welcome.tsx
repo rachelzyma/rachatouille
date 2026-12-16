@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAppState, actions } from '@/lib/store';
 import { activePlan, croissantStreak, quoteOfTheDay, resolvePlanDays, streakLabel, wordOfTheDay } from '@/lib/daily';
 import { formatLongFr, toDateKey } from '@/lib/dates';
@@ -37,6 +37,13 @@ export default function Welcome() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef(0);
   const touchStartedAtBottom = useRef(false);
+  // Freeze the page behind, so iPhone scrolls the launch page and not the app under it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => { root.style.overflow = previous; };
+  }, []);
   const item = (d: number) => ({
     initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
@@ -53,7 +60,7 @@ export default function Welcome() {
       }}
     >
       <motion.div
-        className="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-safe pb-[calc(env(safe-area-inset-bottom)+20px)]" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
+        className="absolute inset-0 flex flex-col [&>*]:shrink-0 overflow-y-auto overscroll-contain px-6 pt-safe pb-[calc(env(safe-area-inset-bottom)+20px)]" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
         ref={scrollRef}
         onTouchStart={(e) => {
           touchStartY.current = e.touches[0]?.clientY ?? 0;

@@ -41,7 +41,7 @@ function Shell() {
         <div className="pt-safe mx-4 mt-2 rounded-2xl bg-[hsl(354_82%_94%)] px-4 py-3 text-[14px] text-[hsl(354_57%_36%)]" data-testid="status-storage-error">
           {readOnly
             ? 'Tes données enregistrées n’ont pas pu être lues. Pour ne pas les écraser, rien ne sera enregistré tant que l’app ne les a pas relues.'
-            : 'Le stockage local ne répond pas : tes changements ne seront pas gardés après fermeture. Exporte tes données dans Mon Carnet.'}
+            : 'Le stockage local ne répond pas : tes changements ne seront pas gardés après fermeture. Exporte tes données dans L’Addition.'}
           <button className="ml-2 underline" onClick={() => location.reload()} data-testid="button-retry-storage">Réessayer</button>
           {error ? <span className="sr-only">{error}</span> : null}
         </div>
